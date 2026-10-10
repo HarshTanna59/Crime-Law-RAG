@@ -14,7 +14,7 @@ INDEX_DIR = PROJECT_ROOT / "indexes"
 # Gemini
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 EMBEDDING_MODEL = "models/gemini-embedding-2"
-GENERATION_MODEL = "models/gemini-3.5-flash"
+GENERATION_MODEL = "models/gemini-3.5-flash-lite"
 EMBEDDING_DIMENSION = 3072
 
 DEFAULT_TOP_K = 5

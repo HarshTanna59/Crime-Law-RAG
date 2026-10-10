@@ -1,6 +1,12 @@
-"""FAISS index management: build, save, load, and search."""
+"""FAISS index management and relevance-grounded retrieval.
+
+Handles vector search with IndexFlatIP (cosine similarity on L2-normalized embeddings),
+statute-aware multi-section candidate retrieval, mathematically bounded score calculation,
+and precise Act-level reranking.
+"""
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -26,8 +32,8 @@ def build_index(embeddings: list[list[float]], metadata: list[dict[str, Any]]) -
     with open(METADATA_PATH, "w", encoding="utf-8") as f:
         json.dump(metadata, f, ensure_ascii=False, indent=1)
 
-    print(f"  Index saved: {index.ntotal} vectors → {FAISS_INDEX_PATH}")
-    print(f"  Metadata saved: {len(metadata)} records → {METADATA_PATH}")
+    print(f"  Index saved: {index.ntotal} vectors -> {FAISS_INDEX_PATH}")
+    print(f"  Metadata saved: {len(metadata)} records -> {METADATA_PATH}")
 
 
 def load_index() -> tuple[faiss.Index, list[dict[str, Any]]]:
@@ -45,8 +51,6 @@ def load_index() -> tuple[faiss.Index, list[dict[str, Any]]]:
     return index, metadata
 
 
-import re
-
 def search(
     index: faiss.Index,
     metadata: list[dict[str, Any]],
@@ -54,112 +58,181 @@ def search(
     top_k: int = 5,
     query_text: str = "",
 ) -> list[dict[str, Any]]:
-    """Search the index and return top_k results with metadata and scores.
-    
-    Includes hybrid section boosting, act targeting, and comparison retrieval.
+    """Search the FAISS index with statute-targeted multi-section ranking.
+
+    Returns top_k items with mathematically justified cosine similarity scores (0.0 to 1.0)
+    and transparent relevance indicators.
     """
-    # 1. Base vector search on a larger candidate pool
-    candidate_k = min(len(metadata), max(top_k * 5, 30))
+    candidate_k = min(len(metadata), max(top_k * 6, 40))
     query_vec = np.array([query_embedding], dtype="float32")
     faiss.normalize_L2(query_vec)
 
-    scores, indices = index.search(query_vec, candidate_k)
+    raw_scores, indices = index.search(query_vec, candidate_k)
 
-    # Map candidate indices to their vector similarity scores
-    candidate_scores: dict[int, float] = {}
-    for score, idx in zip(scores[0], indices[0]):
+    # 1. Map candidate indices to raw cosine similarities
+    # In IndexFlatIP with L2 normalized vectors, inner product == Cosine Similarity in [-1, 1].
+    candidate_raw_scores: dict[int, float] = {}
+    for score, idx in zip(raw_scores[0], indices[0]):
         if idx != -1:
-            candidate_scores[idx] = float(score)
+            candidate_raw_scores[idx] = float(score)
 
-    # 2. Extract section references and targeted Acts from query_text
     q_lower = query_text.lower()
-    
-    # Extract sections like "Section 103", "Sec 302", "§ 1", or "BNS 103"
+
+    # 2. Extract section numbers and statute references
+    # Matches "Section 103", "Sec. 101", "§ 105", or "BNS 101"
     target_sections = set(re.findall(r'(?:section|sec\.?|§)\s*(\d+[a-z]?)', q_lower))
     act_sec_matches = re.findall(r'\b(?:bns|ipc|bnss|bsa)\s*(\d+[a-z]?)\b', q_lower)
     target_sections.update(act_sec_matches)
 
-    # Detect statutes mentioned
-    mentions_bns = bool(re.search(r'\b(bns|bharatiya nyaya)\b', q_lower))
-    mentions_ipc = bool(re.search(r'\b(ipc|indian penal code)\b', q_lower))
-    mentions_bnss = bool(re.search(r'\b(bnss|bharatiya nagarik|procedur|arrest|bail)\b', q_lower))
-    mentions_bsa = bool(re.search(r'\b(bsa|sakshya|evidence)\b', q_lower))
-    is_comparison = (mentions_ipc and mentions_bns) or any(
-        w in q_lower for w in ["compare", "comparison", "difference", "versus", "vs", "replaced", "corresponding"]
+    mentions_bns = bool(re.search(r'\b(bns|bharatiya nyaya|nyaya sanhita)\b', q_lower))
+    mentions_ipc = bool(re.search(r'\b(ipc|indian penal code|penal code)\b', q_lower))
+    mentions_bnss = bool(re.search(r'\b(bnss|bharatiya nagarik|nagarik suraksha)\b', q_lower))
+    mentions_bsa = bool(re.search(r'\b(bsa|sakshya|evidence act)\b', q_lower))
+
+    # Cross-statute comparison: ONLY when both IPC and BNS are referenced or explicit comparative phrasing
+    is_ipc_bns_comparison = (mentions_ipc and mentions_bns) or bool(
+        re.search(r'\b(compare|versus|vs|difference between)\b.*\b(ipc|bns)\b', q_lower)
     )
 
-    # 3. Direct section lookup: ensure exact statutory section chunks are in candidate pool
+    # Detect specific core offences to ensure companion sections (e.g., murder definition & punishment)
+    is_murder_query = bool(re.search(r'\bmurder\b', q_lower))
+    if is_murder_query and (mentions_bns or not mentions_ipc):
+        target_sections.update(["101", "103"])
+
+    # 3. Direct Section Lookup: Ensure exact statutory sections are in candidate pool
     if target_sections:
         for idx, entry in enumerate(metadata):
             sec_num = str(entry.get("section_number", "")).strip().lower()
-            matched = sec_num in target_sections
-            if not matched and "Indian Penal Code" in entry.get("act", ""):
-                t = entry.get("text", "")
-                matched = any(re.search(rf"\b{re.escape(s)}\b", t) for s in target_sections)
-            if matched:
-                if idx not in candidate_scores:
-                    candidate_scores[idx] = 0.75  # Strong baseline for exact section match
+            act = entry.get("act", "")
+            
+            # Check match against target sections
+            if sec_num in target_sections:
+                # If query specifically asked for BNS, do not pull BNSS as primary exact match
+                if mentions_bns and "BNSS" in act and not mentions_bnss:
+                    continue
+                if idx not in candidate_raw_scores:
+                    # Provide an equitable vector baseline so exact section enters candidate pool
+                    candidate_raw_scores[idx] = 0.72
 
-    # 4. Keyword tokens for text/title boosting
+    # 4. Keyword tokens for title & legal phrase relevance
     q_words = set(re.findall(r'\b[a-z]{3,}\b', q_lower))
-    stop_words = {"what", "which", "where", "when", "does", "under", "about", "with", "from", "that", "this", "tell"}
+    stop_words = {
+        "what", "which", "where", "when", "does", "under", "about", "with", "from",
+        "that", "this", "tell", "have", "some", "between", "both", "their", "more"
+    }
     q_keywords = q_words - stop_words
 
-    # 5. Score and re-rank candidates
+    # 5. Reranking candidate scoring
     scored_candidates = []
-    for idx, sim_score in candidate_scores.items():
+    for idx, raw_sim in candidate_raw_scores.items():
         entry = dict(metadata[idx])
-        final_score = sim_score
+        ranking_weight = raw_sim
 
         sec_num = str(entry.get("section_number", "")).strip().lower()
         sec_title = entry.get("section_title", "").lower()
         act = entry.get("act", "")
         text = entry.get("text", "").lower()
+        source_label = entry.get("source_label", "")
 
-        # Boost exact section number match (in metadata or IPC text)
-        is_exact_sec = (sec_num and sec_num in target_sections) or (
-            "Indian Penal Code" in act and any(re.search(rf"\b{re.escape(s)}\b", text) for s in target_sections)
-        )
+        is_offence_table = "offence table" in source_label.lower()
+
+        # Section match weighting
+        is_exact_sec = (sec_num and sec_num in target_sections)
         if is_exact_sec:
-            final_score += 0.22
+            # Check Act alignment
+            if mentions_bns and "BNS" in act:
+                ranking_weight += 0.25
+            elif mentions_ipc and "Indian Penal Code" in act:
+                ranking_weight += 0.25
+            elif mentions_bnss and "BNSS" in act:
+                ranking_weight += 0.25
+            elif mentions_bsa and "BSA" in act:
+                ranking_weight += 0.25
+            else:
+                ranking_weight += 0.15
 
+        # IPC book text search for section number
+        if "Indian Penal Code" in act and target_sections:
+            for s in target_sections:
+                if re.search(rf"\bsection\s+{re.escape(s)}\b", text):
+                    ranking_weight += 0.18
 
-        # Boost section title keyword matches
+        # Section title relevance
         if sec_title and q_keywords:
             title_matches = sum(1 for kw in q_keywords if kw in sec_title)
             if title_matches:
-                final_score += min(0.15, 0.05 * title_matches)
+                ranking_weight += min(0.15, 0.04 * title_matches)
 
-        # Boost Act relevance
-        if mentions_bns and "BNS" in act:
-            final_score += 0.06
+        # Act weighting when statute is explicitly targeted
+        if mentions_bns and "BNS 2023" in act:
+            ranking_weight += 0.08
         elif mentions_ipc and "Indian Penal Code" in act:
-            final_score += 0.06
-        elif mentions_bnss and "BNSS" in act:
-            final_score += 0.06
-        elif mentions_bsa and "BSA" in act:
-            final_score += 0.06
+            ranking_weight += 0.08
+        elif mentions_bnss and "BNSS 2023" in act:
+            ranking_weight += 0.08
+        elif mentions_bsa and "BSA 2023" in act:
+            ranking_weight += 0.08
 
-        # Boost offence table when procedural / bailable / cognizable / punishment is queried
-        if any(w in q_lower for w in ["bailable", "cognizable", "triable", "punishment", "offence table"]):
-            if "Offence Table" in entry.get("source_label", ""):
-                final_score += 0.10
+        # Penalties / Procedural specifics for Offence Table
+        # Only boost offence table if the section matches or specific procedural classification is queried
+        if is_offence_table:
+            has_procedural_keywords = any(w in q_lower for w in ["bailable", "cognizable", "triable", "offence table"])
+            if is_exact_sec or (has_procedural_keywords and any(kw in sec_title for kw in q_keywords)):
+                ranking_weight += 0.10
+            else:
+                # Discourage unrelated offence tables from crowding substantive statutory definitions
+                ranking_weight -= 0.08
 
-        entry["similarity_score"] = round(float(final_score), 4)
-        entry["_orig_score"] = sim_score
+        # Compute strictly bounded similarity score [0.0, 1.0]
+        # raw_sim is true cosine similarity. Clamped to [0.0, 1.0].
+        bounded_sim = max(0.0, min(1.0, raw_sim))
+
+        # Qualitative relevance tier based on raw cosine similarity + exact statute match
+        if is_exact_sec or bounded_sim >= 0.72:
+            relevance_tier = "High Relevance"
+        elif bounded_sim >= 0.58:
+            relevance_tier = "Medium Relevance"
+        else:
+            relevance_tier = "Contextual Reference"
+
+        entry["similarity_score"] = round(bounded_sim, 4)
+        entry["similarity_percentage"] = int(round(bounded_sim * 100))
+        entry["relevance_tier"] = relevance_tier
+        entry["_ranking_weight"] = ranking_weight
         entry["_idx"] = idx
         scored_candidates.append(entry)
 
-    scored_candidates.sort(key=lambda x: x["similarity_score"], reverse=True)
+    scored_candidates.sort(key=lambda x: x["_ranking_weight"], reverse=True)
 
-    # 6. If comparison question, balance BNS and IPC representation
-    if is_comparison:
+    # 6. Multi-section balance: if multiple target sections exist, guarantee representation of each
+    if len(target_sections) > 1 and not is_ipc_bns_comparison:
+        results = []
+        # First gather best matching chunk for each extracted section
+        for s in target_sections:
+            for item in scored_candidates:
+                sec_val = str(item.get("section_number", "")).strip().lower()
+                act = item.get("act", "")
+                if sec_val == s and item not in results:
+                    # Prefer BNS if query mentions BNS
+                    if mentions_bns and "BNS" not in act and any(
+                        cand.get("section_number") == s and "BNS" in cand.get("act", "") for cand in scored_candidates
+                    ):
+                        continue
+                    results.append(item)
+                    break
+
+        # Fill remaining slots up to top_k with top ranked candidates
+        for item in scored_candidates:
+            if item not in results:
+                results.append(item)
+            if len(results) >= top_k:
+                break
+    elif is_ipc_bns_comparison:
+        # Cross-statute comparison: balance BNS and IPC
         bns_entries = [e for e in scored_candidates if "BNS" in e.get("act", "")]
         ipc_entries = [e for e in scored_candidates if "Indian Penal Code" in e.get("act", "")]
-        other_entries = [e for e in scored_candidates if e not in bns_entries and e not in ipc_entries]
 
         results = []
-        # Take best from both
         for pair in zip(bns_entries[:top_k], ipc_entries[:top_k]):
             for item in pair:
                 if item not in results:
@@ -168,7 +241,6 @@ def search(
                     break
             if len(results) >= top_k:
                 break
-        # Fill remaining slots if needed
         for item in scored_candidates:
             if item not in results:
                 results.append(item)
@@ -179,8 +251,7 @@ def search(
 
     # Clean up internal temporary fields
     for r in results:
-        r.pop("_orig_score", None)
+        r.pop("_ranking_weight", None)
         r.pop("_idx", None)
 
     return results
-

@@ -1,8 +1,9 @@
-"""Build the FAISS index from ingested data using Gemini embeddings."""
+"""Build or inspect the FAISS index from ingested legal data using Gemini embeddings."""
 
 import sys
-import numpy as np
+import argparse
 from pathlib import Path
+import numpy as np
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -14,17 +15,32 @@ from backend.config import INDEX_DIR
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Build or inspect the Indian Law RAG FAISS index.")
+    parser.add_argument("--inspect", action="store_true", help="Ingest and inspect sample chunks without embedding or rebuilding index")
+    args = parser.parse_args()
+
     print("=" * 60)
-    print("  Indian Law RAG — Build FAISS Index")
+    print("  Indian Law RAG — Ingestion & FAISS Index Builder")
     print("=" * 60)
     print()
 
     # 1. Ingest
-    print("[1/3] Ingesting data …")
+    print("[1/3] Ingesting legal data …")
     chunks = ingest_all()
     if not chunks:
-        print("ERROR: No chunks ingested. Check data files.")
+        print("ERROR: No chunks ingested. Check data directory.")
         sys.exit(1)
+
+    if args.inspect:
+        print("\n[Inspection Mode] Sample chunk:")
+        sample = chunks[0]
+        for k, v in sample.items():
+            if k == "text":
+                print(f"  {k}: {str(v)[:140]}…")
+            else:
+                print(f"  {k}: {v}")
+        print(f"\nTotal ingested chunks: {len(chunks)}. Index build skipped (--inspect).")
+        return
 
     INDEX_DIR.mkdir(parents=True, exist_ok=True)
     cache_path = INDEX_DIR / "embeddings_cache.npy"
@@ -53,9 +69,8 @@ def main():
     # 3. Build index
     print(f"\n[3/3] Building FAISS index …")
     metadata = [dict(c) for c in chunks]
-
     build_index(embeddings, metadata)
-    print("\nDone! Index is ready.")
+    print("\nDone! FAISS index and metadata are ready.")
 
 
 if __name__ == "__main__":

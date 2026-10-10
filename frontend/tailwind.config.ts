@@ -9,20 +9,19 @@ const config: Config = {
     extend: {
       fontFamily: {
         serif: ['"Playfair Display"', "Georgia", "serif"],
-        sans: ['"Inter"', "system-ui", "sans-serif"],
+        sans: ['"Inter"', "system-ui", "-apple-system", "sans-serif"],
       },
       colors: {
-        gold: {
-          50: "#fefce8",
-          100: "#fef9c3",
-          200: "#fef08a",
-          300: "#fde047",
-          400: "#facc15",
-          500: "#c9a84c",
-          600: "#b8942d",
-          700: "#92751e",
-          800: "#6d5715",
-          900: "#4a3b0f",
+        // Required exact palette
+        law: {
+          bg: "#FFFDE1",      // Main background
+          yellow: "#FBE580",  // Soft yellow
+          green: "#93BD57",   // Sage green
+          red: "#980404",     // Deep red
+          text: "#171717",    // Main text
+          border: "#E7E2BF",  // Subtle border
+          surface: "#FCFAF0", // Soft surface
+          muted: "#4A4A4A",   // Secondary text
         },
       },
     },

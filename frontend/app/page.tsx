@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, FormEvent } from "react";
+import { useState, useEffect, useRef, FormEvent, ChangeEvent } from "react";
 import MarkdownRenderer from "./components/MarkdownRenderer";
 
 /* ------------------------------------------------------------------ */
@@ -15,11 +15,22 @@ export interface Source {
   section_number: string;
   section_title: string;
   similarity_score: number;
+  similarity_percentage?: number;
+  relevance_tier?: string;
   text_preview: string;
+  original_text?: string;
   page_number?: number;
   subsection?: string;
   parent_section?: string;
-  original_text?: string;
+}
+
+export interface AttachedDocData {
+  filename: string;
+  file_type: string;
+  file_size: number;
+  extracted_text: string;
+  page_count: number;
+  preview?: string;
 }
 
 export interface ChatMessage {
@@ -27,6 +38,7 @@ export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   sources?: Source[];
+  attachedDocument?: AttachedDocData;
   timestamp: number;
   isError?: boolean;
 }
@@ -42,7 +54,7 @@ export interface ChatSession {
 /* ------------------------------------------------------------------ */
 /*  Icons                                                             */
 /* ------------------------------------------------------------------ */
-function ScaleIcon({ className = "w-6 h-6" }: { className?: string }) {
+function ScaleEmblem({ className = "w-5 h-5" }: { className?: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
       <path
@@ -74,6 +86,18 @@ function SendIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+    </svg>
+  );
+}
+
+function PaperclipIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.37l-10.94 10.94a1.5 1.5 0 01-2.122-2.122l7.693-7.693"
+      />
     </svg>
   );
 }
@@ -119,79 +143,116 @@ function ChevronUpIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+function CloseIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  );
+}
+
 /* ------------------------------------------------------------------ */
-/*  Badge color helper                                                */
+/*  Relevance Badge Helpers (Mathematically Corrected)                */
 /* ------------------------------------------------------------------ */
-function scoreBadge(score: number) {
-  const pct = Math.round(score * 100);
-  if (pct >= 80) return { bg: "bg-emerald-900/40", text: "text-emerald-300", border: "border-emerald-700/50" };
-  if (pct >= 60) return { bg: "bg-amber-900/40", text: "text-amber-300", border: "border-amber-700/50" };
-  return { bg: "bg-slate-800/60", text: "text-slate-300", border: "border-slate-600/50" };
+function getRelevanceBadge(score: number, pct?: number, tier?: string) {
+  const percentage = pct ?? Math.min(100, Math.max(0, Math.round(score * 100)));
+  const label = tier ?? (percentage >= 70 ? "High Relevance" : percentage >= 55 ? "Medium Relevance" : "Contextual");
+
+  if (percentage >= 70) {
+    return {
+      bg: "bg-[#93BD57]/20",
+      text: "text-[#2e5917]",
+      border: "border-[#93BD57]/60",
+      label,
+      percentage,
+    };
+  }
+  if (percentage >= 55) {
+    return {
+      bg: "bg-[#FBE580]/50",
+      text: "text-[#6d5715]",
+      border: "border-[#FBE580]",
+      label,
+      percentage,
+    };
+  }
+  return {
+    bg: "bg-[#FCFAF0]",
+    text: "text-[#555a6e]",
+    border: "border-[#E7E2BF]",
+    label,
+    percentage,
+  };
 }
 
 /* ------------------------------------------------------------------ */
 /*  Source Card Component                                              */
 /* ------------------------------------------------------------------ */
 function SourceCard({ source, index }: { source: Source; index: number }) {
-  const badge = scoreBadge(source.similarity_score);
+  const badge = getRelevanceBadge(source.similarity_score, source.similarity_percentage, source.relevance_tier);
   const [expanded, setExpanded] = useState(false);
 
+  const fullText = source.original_text || source.text_preview;
+
   return (
-    <div className="rounded-lg border border-[#2e3348] bg-[#161822] p-4 hover:border-[#c9a84c]/40 transition-colors">
+    <div className="rounded-md border border-[#E7E2BF] bg-[#FCFAF0] p-3.5 sm:p-4 hover:border-[#980404]/30 transition-colors shadow-xs">
       <div className="flex items-start justify-between gap-3 mb-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[#c9a84c]/20 text-[#c9a84c] text-xs font-semibold flex items-center justify-center">
+          <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[#980404]/10 text-[#980404] text-xs font-semibold flex items-center justify-center font-serif">
             {index + 1}
           </span>
-          <h4 className="text-xs sm:text-sm font-semibold text-[#e8e6e3] truncate">
+          <h4 className="text-xs sm:text-sm font-semibold text-[#171717] truncate font-serif">
             {source.source_label}
           </h4>
         </div>
-        <span className={`flex-shrink-0 text-[11px] font-mono px-2 py-0.5 rounded border ${badge.bg} ${badge.text} ${badge.border}`}>
-          {Math.round(source.similarity_score * 100)}% match
-        </span>
+        <div className="flex items-center gap-1.5 flex-shrink-0">
+          <span className={`text-[11px] font-medium px-2 py-0.5 rounded border ${badge.bg} ${badge.text} ${badge.border}`}>
+            {badge.label} ({badge.percentage}%)
+          </span>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-1.5 mb-2.5">
         {source.act && (
-          <span className="inline-flex items-center gap-1 text-[11px] bg-[#242836] text-[#9ca3af] px-2 py-0.5 rounded border border-[#2e3348]">
+          <span className="inline-flex items-center gap-1 text-[11px] bg-[#FFFDE1] text-[#4A4A4A] px-2 py-0.5 rounded border border-[#E7E2BF]">
             <DocumentIcon /> {source.act}
           </span>
         )}
         {source.chapter && (
-          <span className="text-[11px] bg-[#242836] text-[#9ca3af] px-2 py-0.5 rounded border border-[#2e3348]">
+          <span className="text-[11px] bg-[#FFFDE1] text-[#4A4A4A] px-2 py-0.5 rounded border border-[#E7E2BF]">
             {source.chapter}
           </span>
         )}
         {source.section_number && (
-          <span className="text-[11px] bg-[#242836] text-[#c9a84c] font-medium px-2 py-0.5 rounded border border-[#c9a84c]/30">
-            § {source.section_number}
+          <span className="text-[11px] bg-[#FBE580]/40 text-[#980404] font-semibold px-2 py-0.5 rounded border border-[#E7E2BF]">
+            § Section {source.section_number}
           </span>
         )}
         {source.page_number !== undefined && source.page_number !== null && (
-          <span className="text-[11px] bg-[#242836] text-[#9ca3af] px-2 py-0.5 rounded border border-[#2e3348]">
+          <span className="text-[11px] bg-[#FFFDE1] text-[#4A4A4A] px-2 py-0.5 rounded border border-[#E7E2BF]">
             Page {source.page_number}
           </span>
         )}
       </div>
 
       {source.section_title && (
-        <p className="text-xs font-medium text-[#c9a84c] mb-1.5">
+        <p className="text-xs font-semibold text-[#980404] mb-1.5">
           {source.section_title}
         </p>
       )}
 
-      {source.text_preview && (
-        <div>
-          <p className={`text-xs text-[#9ca3af] leading-relaxed ${expanded ? "" : "line-clamp-2"}`}>
-            {source.text_preview}
+      {fullText && (
+        <div className="mt-1">
+          <p className={`text-xs text-[#4A4A4A] leading-relaxed ${expanded ? "whitespace-pre-line" : "line-clamp-2"}`}>
+            {expanded ? fullText : source.text_preview}
           </p>
-          {source.text_preview.length > 140 && (
+          {fullText.length > 140 && (
             <button
               onClick={() => setExpanded(!expanded)}
-              className="text-[11px] text-[#c9a84c] hover:text-[#dbb94d] mt-1 font-medium transition-colors"
+              className="text-[11px] text-[#980404] hover:text-[#750202] mt-1.5 font-medium transition-colors flex items-center gap-1"
             >
-              {expanded ? "Show less" : "Show full text"}
+              <span>{expanded ? "Show less" : "Read full statutory passage"}</span>
+              {expanded ? <ChevronUpIcon className="w-3 h-3" /> : <ChevronDownIcon className="w-3 h-3" />}
             </button>
           )}
         </div>
@@ -201,16 +262,16 @@ function SourceCard({ source, index }: { source: Source; index: number }) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Main Component with Multi-Session Chat & Persistence              */
+/*  Main Chatbot Component                                             */
 /* ------------------------------------------------------------------ */
-const STORAGE_SESSIONS_KEY = "indian_law_rag_chat_sessions_v2";
-const STORAGE_ACTIVE_ID_KEY = "indian_law_rag_active_id_v2";
+const STORAGE_SESSIONS_KEY = "indian_law_rag_chat_sessions_v3";
+const STORAGE_ACTIVE_ID_KEY = "indian_law_rag_active_id_v3";
 
 const STARTER_PROMPTS = [
   "What is the punishment for murder under BNS 2023?",
+  "Compare Section 101 and Section 105 of BNS",
   "Compare murder under IPC Section 302 and BNS Section 103",
-  "When can police arrest without a warrant under BNSS 2023?",
-  "What constitutes theft under Bharatiya Nyaya Sanhita?",
+  "When can police arrest without warrant under BNSS 2023?",
 ];
 
 function createNewSession(): ChatSession {
@@ -233,9 +294,17 @@ export default function Home() {
   const [sourcesOpenMap, setSourcesOpenMap] = useState<Record<string, boolean>>({});
   const [isHydrated, setIsHydrated] = useState(false);
 
+  // Upload state
+  const [attachedFile, setAttachedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [extractedData, setExtractedData] = useState<AttachedDocData | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // 1. Load sessions from localStorage on mount
+  // 1. Load sessions from localStorage
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_SESSIONS_KEY);
@@ -251,17 +320,16 @@ export default function Home() {
         }
       }
     } catch (e) {
-      console.warn("Failed to load chat history from localStorage", e);
+      console.warn("Failed to load sessions from localStorage", e);
     }
 
-    // Default new session
     const initial = createNewSession();
     setSessions([initial]);
     setActiveSessionId(initial.id);
     setIsHydrated(true);
   }, []);
 
-  // 2. Save sessions to localStorage whenever they change
+  // 2. Persist sessions to localStorage
   useEffect(() => {
     if (!isHydrated) return;
     try {
@@ -270,27 +338,24 @@ export default function Home() {
         localStorage.setItem(STORAGE_ACTIVE_ID_KEY, activeSessionId);
       }
     } catch (e) {
-      console.warn("Failed to persist sessions to localStorage", e);
+      console.warn("Failed to persist sessions", e);
     }
   }, [sessions, activeSessionId, isHydrated]);
 
-  // Active session object
   const activeSession = sessions.find((s) => s.id === activeSessionId) || sessions[0];
 
-  // Auto-scroll to bottom on new messages
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [activeSession?.messages, loading]);
 
-  // Start a new chat session
   function handleNewChat() {
     const newSession = createNewSession();
     setSessions((prev) => [newSession, ...prev]);
     setActiveSessionId(newSession.id);
     setSidebarOpen(false);
+    clearAttachment();
   }
 
-  // Delete a session
   function handleDeleteSession(e: React.MouseEvent, sessionId: string) {
     e.stopPropagation();
     setSessions((prev) => {
@@ -307,7 +372,6 @@ export default function Home() {
     });
   }
 
-  // Toggle sources drawer for a specific assistant message
   function toggleSources(msgId: string) {
     setSourcesOpenMap((prev) => ({
       ...prev,
@@ -315,30 +379,129 @@ export default function Home() {
     }));
   }
 
-  // Submit query
+  // ----------------------------------------------------------------
+  // Document Upload Handlers
+  // ----------------------------------------------------------------
+  function clearAttachment() {
+    setAttachedFile(null);
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+      setPreviewUrl(null);
+    }
+    setExtractedData(null);
+    setUploadError(null);
+    setUploading(false);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
+
+  async function handleFileSelect(e: ChangeEvent<HTMLInputElement>) {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const file = files[0];
+    setUploadError(null);
+
+    // Validate size (15MB)
+    if (file.size > 15 * 1024 * 1024) {
+      setUploadError("File exceeds the 15 MB limit.");
+      return;
+    }
+
+    if (file.size === 0) {
+      setUploadError("Uploaded file is empty (0 bytes).");
+      return;
+    }
+
+    // Validate extension
+    const ext = "." + file.name.split(".").pop()?.toLowerCase();
+    const validExts = [".pdf", ".docx", ".txt", ".jpg", ".jpeg", ".png"];
+    if (!validExts.includes(ext)) {
+      setUploadError(`Unsupported file format. Please upload PDF, DOCX, TXT, or images (JPG, PNG).`);
+      return;
+    }
+
+    setAttachedFile(file);
+
+    // If image, create local thumbnail preview
+    if ([".jpg", ".jpeg", ".png"].includes(ext)) {
+      const url = URL.createObjectURL(file);
+      setPreviewUrl(url);
+    } else {
+      setPreviewUrl(null);
+    }
+
+    // Immediately upload to backend to extract text and OCR
+    setUploading(true);
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const res = await fetch("http://localhost:8000/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        throw new Error(errJson.detail || `Upload failed with status ${res.status}`);
+      }
+
+      const data = await res.json();
+      setExtractedData({
+        filename: data.filename,
+        file_type: data.file_type,
+        file_size: data.file_size,
+        extracted_text: data.extracted_text,
+        page_count: data.page_count,
+        preview: data.preview,
+      });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to extract text from document.";
+      setUploadError(msg);
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  // ----------------------------------------------------------------
+  // Send Message
+  // ----------------------------------------------------------------
   async function handleSendMessage(queryToSend?: string) {
-    const q = (queryToSend || inputQuery).trim();
+    let q = (queryToSend || inputQuery).trim();
+
+    // If a document is attached and no prompt typed, provide a sensible default prompt
+    if (!q && extractedData) {
+      q = `Please analyze the attached ${extractedData.file_type} (${extractedData.filename}), identify potentially relevant provisions under BNS 2023 or IPC 1860, explain why each may apply, consider incident date, and highlight missing facts.`;
+    }
+
     if (!q || loading || !activeSession) return;
+    if (uploading) {
+      setUploadError("Please wait for the document to finish processing.");
+      return;
+    }
 
     setInputQuery("");
+    const docToAttach = extractedData;
+    clearAttachment();
 
     const userMessageId = "msg_user_" + Date.now();
     const newUserMsg: ChatMessage = {
       id: userMessageId,
       role: "user",
       content: q,
+      attachedDocument: docToAttach || undefined,
       timestamp: Date.now(),
     };
 
-    // Auto-update session title if first message
     const isFirstMessage = activeSession.messages.length === 0;
     const newTitle = isFirstMessage
-      ? q.length > 36
-        ? q.slice(0, 36) + "…"
+      ? q.length > 38
+        ? q.slice(0, 38) + "…"
         : q
       : activeSession.title;
 
-    // Append user message immediately
     const updatedMessages = [...activeSession.messages, newUserMsg];
     setSessions((prev) =>
       prev.map((s) =>
@@ -351,7 +514,6 @@ export default function Home() {
     setLoading(true);
 
     try {
-      // Build prior conversation context payload (excluding system errors)
       const messageHistory = activeSession.messages
         .filter((m) => !m.isError)
         .map((m) => ({
@@ -359,15 +521,21 @@ export default function Home() {
           content: m.content,
         }));
 
+      const payload: Record<string, any> = {
+        question: q,
+        top_k: 5,
+        messages: messageHistory,
+        conversation_id: activeSession.id,
+      };
+
+      if (docToAttach) {
+        payload.attached_document = docToAttach;
+      }
+
       const res = await fetch("http://localhost:8000/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question: q,
-          top_k: 5,
-          messages: messageHistory,
-          conversation_id: activeSession.id,
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) {
@@ -394,7 +562,6 @@ export default function Home() {
         )
       );
 
-      // By default open sources if available
       if (json.sources && json.sources.length > 0) {
         setSourcesOpenMap((prev) => ({ ...prev, [assistantMessageId]: true }));
       }
@@ -404,7 +571,7 @@ export default function Home() {
       const asstErrorMsg: ChatMessage = {
         id: errorMsgId,
         role: "assistant",
-        content: `**Error:** Unable to complete request.\n\n${errMsg}\n\nPlease verify that the backend server is running and try again.`,
+        content: `**Service Error:** Unable to complete legal analysis.\n\n${errMsg}\n\nPlease verify that the backend API is running on port 8000 and try again.`,
         timestamp: Date.now(),
         isError: true,
       };
@@ -426,34 +593,44 @@ export default function Home() {
     handleSendMessage();
   }
 
+  function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  }
+
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#0f1117] text-[#e8e6e3]">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#FFFDE1] text-[#171717]">
       {/* ------------------------------------------------------------- */}
-      {/*  Sidebar: Persistent Chat History & Sessions                  */}
+      {/*  Sidebar: Pastel Legal Research Navigation                    */}
       {/* ------------------------------------------------------------- */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-72 bg-[#141722] border-r border-[#2e3348] flex flex-col transition-transform duration-300 md:static md:translate-x-0 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-40 w-72 bg-[#FCFAF0] border-r border-[#E7E2BF] flex flex-col transition-transform duration-300 md:static md:translate-x-0 ${
+          sidebarOpen ? "translate-x-0 shadow-lg" : "-translate-x-full"
         }`}
       >
         {/* Sidebar Header */}
-        <div className="p-4 border-b border-[#2e3348] flex items-center justify-between">
+        <div className="p-4 border-b border-[#E7E2BF] flex items-center justify-between bg-[#FCFAF0]">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-[#c9a84c]/15 text-[#c9a84c]">
-              <ScaleIcon className="w-5 h-5" />
+            <div className="p-1.5 rounded-md bg-[#980404]/10 text-[#980404]">
+              <ScaleEmblem className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-semibold font-serif tracking-wide text-[#e8e6e3]">
-                Indian Law RAG
+              <h2 className="text-sm font-serif font-bold text-[#980404] tracking-tight">
+                Indian Law Assistant
               </h2>
-              <span className="text-[10px] text-[#9ca3af] block">BNS · BNSS · BSA · IPC</span>
+              <span className="text-[10px] text-[#4A4A4A] block">
+                BNS · BNSS · BSA · IPC
+              </span>
             </div>
           </div>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden text-[#9ca3af] hover:text-[#e8e6e3] p-1"
+            className="md:hidden text-[#4A4A4A] hover:text-[#171717] p-1"
+            aria-label="Close sidebar"
           >
-            ✕
+            <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 
@@ -461,17 +638,17 @@ export default function Home() {
         <div className="p-3">
           <button
             onClick={handleNewChat}
-            className="w-full flex items-center justify-center gap-2 rounded-lg border border-[#c9a84c]/50 bg-[#c9a84c]/10 text-[#c9a84c] hover:bg-[#c9a84c]/20 px-3.5 py-2.5 text-xs sm:text-sm font-medium transition-all"
+            className="w-full flex items-center justify-center gap-2 rounded-md border border-[#E7E2BF] bg-[#FBE580] hover:bg-[#f5dd6e] text-[#171717] px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition-all shadow-xs"
           >
-            <PlusIcon className="w-4 h-4" />
-            <span>New Chat</span>
+            <PlusIcon className="w-4 h-4 text-[#980404]" />
+            <span>New Research Chat</span>
           </button>
         </div>
 
         {/* Conversation List */}
         <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#555a6e] px-2 mb-1.5">
-            Past Conversations ({sessions.length})
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#4A4A4A] px-2 mb-1.5 font-serif">
+            Research History ({sessions.length})
           </div>
 
           {sessions.map((session) => {
@@ -483,22 +660,22 @@ export default function Home() {
                   setActiveSessionId(session.id);
                   setSidebarOpen(false);
                 }}
-                className={`group flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer text-xs sm:text-sm transition-colors ${
+                className={`group flex items-center justify-between px-3 py-2.5 rounded-md cursor-pointer text-xs sm:text-sm transition-colors border ${
                   isActive
-                    ? "bg-[#1f2434] text-[#e8e6e3] border border-[#c9a84c]/40 font-medium"
-                    : "text-[#9ca3af] hover:bg-[#1a1d28] hover:text-[#d1cfc9]"
+                    ? "bg-[#FBE580]/50 text-[#171717] border-[#E7E2BF] font-semibold"
+                    : "text-[#4A4A4A] hover:bg-[#FFFDE1] hover:text-[#171717] border-transparent"
                 }`}
               >
                 <div className="min-w-0 flex-1 pr-2">
                   <p className="truncate">{session.title}</p>
-                  <span className="text-[10px] text-[#555a6e] block">
+                  <span className="text-[10px] text-[#717171] block font-normal">
                     {session.messages.length} message{session.messages.length === 1 ? "" : "s"}
                   </span>
                 </div>
                 <button
                   title="Delete chat"
                   onClick={(e) => handleDeleteSession(e, session.id)}
-                  className="opacity-0 group-hover:opacity-100 hover:text-red-400 p-1 transition-opacity"
+                  className="opacity-0 group-hover:opacity-100 hover:text-[#980404] p-1 transition-opacity"
                 >
                   <TrashIcon className="w-3.5 h-3.5" />
                 </button>
@@ -507,42 +684,42 @@ export default function Home() {
           })}
         </div>
 
-        {/* Legal Disclaimer Pill in Sidebar */}
-        <div className="p-3 border-t border-[#2e3348] bg-[#0f1117]/60">
-          <p className="text-[10px] text-[#555a6e] leading-tight text-center">
-            Statutory AI Grounding. Answers must not be construed as formal legal counsel.
+        {/* Statutory Legal Disclaimer */}
+        <div className="p-3 border-t border-[#E7E2BF] bg-[#FFFDE1]/80">
+          <p className="text-[10px] text-[#525252] leading-tight text-center">
+            Statutory AI Grounding. Does not constitute formal legal counsel. Verify with official gazettes.
           </p>
         </div>
       </aside>
 
-      {/* Backdrop for mobile sidebar */}
+      {/* Backdrop for mobile */}
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 z-30 bg-black/60 md:hidden"
+          className="fixed inset-0 z-30 bg-[#171717]/40 md:hidden"
         />
       )}
 
       {/* ------------------------------------------------------------- */}
       {/*  Main Chat Area                                               */}
       {/* ------------------------------------------------------------- */}
-      <main className="flex-1 flex flex-col h-full min-w-0 bg-[#0f1117] relative">
+      <main className="flex-1 flex flex-col h-full min-w-0 bg-[#FFFDE1] relative">
         {/* Top Header */}
-        <header className="h-14 border-b border-[#2e3348] bg-[#0f1117]/95 px-4 flex items-center justify-between flex-shrink-0 z-20">
+        <header className="h-14 border-b border-[#E7E2BF] bg-[#FCFAF0] px-4 flex items-center justify-between flex-shrink-0 z-20">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="md:hidden p-1.5 rounded-md hover:bg-[#1a1d27] text-[#9ca3af]"
+              className="md:hidden p-1.5 rounded-md hover:bg-[#FFFDE1] text-[#4A4A4A]"
               aria-label="Open sidebar"
             >
               <MenuIcon className="w-5 h-5" />
             </button>
             <div className="truncate">
-              <h1 className="text-sm sm:text-base font-serif font-semibold text-[#e8e6e3] truncate">
+              <h1 className="text-sm sm:text-base font-serif font-bold text-[#980404] truncate">
                 {activeSession?.title || "Indian Law Assistant"}
               </h1>
-              <p className="text-[11px] text-[#9ca3af] hidden sm:block">
-                Continuous Multi-Turn Dialogue grounded in BNS, BNSS, BSA & IPC
+              <p className="text-[11px] text-[#4A4A4A] hidden sm:block">
+                Statutory RAG Analysis · BNS 2023 · BNSS 2023 · BSA 2023 · IPC 1860
               </p>
             </div>
           </div>
@@ -550,7 +727,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <button
               onClick={handleNewChat}
-              className="flex items-center gap-1.5 text-xs bg-[#1a1d27] hover:bg-[#242836] border border-[#2e3348] text-[#c9a84c] px-3 py-1.5 rounded-md transition-colors"
+              className="flex items-center gap-1.5 text-xs bg-[#FFFDE1] hover:bg-[#FBE580]/40 border border-[#E7E2BF] text-[#980404] font-medium px-3 py-1.5 rounded-md transition-colors"
             >
               <PlusIcon className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">New Chat</span>
@@ -558,31 +735,31 @@ export default function Home() {
           </div>
         </header>
 
-        {/* Messages Stream Container */}
+        {/* Message Thread */}
         <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 space-y-6">
           {/* Empty State / Welcome Hero */}
           {activeSession && activeSession.messages.length === 0 && (
-            <div className="max-w-2xl mx-auto text-center py-8 sm:py-16">
-              <div className="inline-flex p-3 rounded-2xl bg-[#c9a84c]/10 text-[#c9a84c] mb-4">
-                <ScaleIcon className="w-10 h-10" />
+            <div className="max-w-2xl mx-auto text-center py-8 sm:py-14">
+              <div className="inline-flex p-3 rounded-xl bg-[#980404]/10 text-[#980404] mb-3">
+                <ScaleEmblem className="w-8 h-8" />
               </div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-[#e8e6e3] mb-3">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold text-[#980404] mb-2">
                 Indian Law RAG Assistant
               </h2>
-              <p className="text-xs sm:text-sm text-[#9ca3af] max-w-lg mx-auto mb-8 leading-relaxed">
-                Ask legal questions across the newly enacted criminal laws (BNS 2023, BNSS 2023, BSA 2023) and the Indian Penal Code 1860. Supports multi-turn contextual follow-ups and statutory citations.
+              <p className="text-xs sm:text-sm text-[#4A4A4A] max-w-lg mx-auto mb-6 leading-relaxed">
+                Consult statutory provisions across Bharatiya Nyaya Sanhita (BNS 2023), BNSS 2023, BSA 2023, and IPC 1860. Upload legal notices, FIRs, complaints, or contracts for grounded legal analysis.
               </p>
 
-              {/* Starter Question Suggestions */}
+              {/* Starter Question Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto text-left">
                 {STARTER_PROMPTS.map((prompt, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSendMessage(prompt)}
-                    className="p-3.5 rounded-lg border border-[#2e3348] bg-[#161822] hover:border-[#c9a84c]/50 hover:bg-[#1a1d27] text-xs text-[#d1cfc9] transition-all flex items-start gap-2 text-left group"
+                    className="p-3.5 rounded-md border border-[#E7E2BF] bg-[#FCFAF0] hover:border-[#980404]/40 hover:bg-[#FBE580]/30 text-xs text-[#171717] transition-all flex items-start gap-2 text-left group shadow-2xs"
                   >
-                    <span className="text-[#c9a84c] font-bold group-hover:translate-x-0.5 transition-transform">→</span>
-                    <span>{prompt}</span>
+                    <span className="text-[#980404] font-bold">§</span>
+                    <span className="font-medium leading-snug">{prompt}</span>
                   </button>
                 ))}
               </div>
@@ -594,7 +771,7 @@ export default function Home() {
             const isUser = message.role === "user";
             const sources = message.sources || [];
             const isSourcesOpen = sourcesOpenMap[message.id] ?? true;
-            const isInsufficient = message.content.toLowerCase().includes("insufficient evidence");
+            const attachedDoc = message.attachedDocument;
 
             return (
               <div
@@ -603,49 +780,51 @@ export default function Home() {
               >
                 {/* User Message Bubble */}
                 {isUser ? (
-                  <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm bg-[#c9a84c]/15 border border-[#c9a84c]/30 px-4 py-3 text-sm sm:text-[15px] text-[#f3f0eb] leading-relaxed shadow-sm">
-                    {message.content}
+                  <div className="max-w-[85%] sm:max-w-[80%] rounded-xl rounded-tr-xs bg-[#FBE580] border border-[#E7E2BF] px-4 py-3 text-sm sm:text-[15px] text-[#171717] leading-relaxed shadow-2xs">
+                    {/* Attached Document Indicator in User Bubble */}
+                    {attachedDoc && (
+                      <div className="mb-2 p-2 rounded bg-[#FFFDE1] border border-[#E7E2BF] flex items-center gap-2 text-xs text-[#171717]">
+                        <span className="text-[#980404] font-bold"><DocumentIcon /></span>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-semibold truncate">{attachedDoc.filename}</p>
+                          <span className="text-[10px] text-[#525252]">
+                            {attachedDoc.file_type} · {(attachedDoc.file_size / 1024).toFixed(1)} KB · {attachedDoc.page_count} page{attachedDoc.page_count === 1 ? "" : "s"}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                    <p className="whitespace-pre-wrap">{message.content}</p>
                   </div>
                 ) : (
-                  /* Assistant Response Card */
-                  <div className="w-full rounded-xl border border-[#2e3348] bg-[#161822] p-5 sm:p-6 shadow-md">
+                  /* Assistant Legal Response Card */
+                  <div className="w-full rounded-xl border border-[#E7E2BF] bg-[#FFFFFF] p-5 sm:p-6 shadow-sm">
                     {/* Assistant Header */}
-                    <div className="flex items-center justify-between border-b border-[#2e3348]/70 pb-3 mb-4">
+                    <div className="flex items-center justify-between border-b border-[#E7E2BF] pb-3 mb-4">
                       <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 rounded-full bg-[#c9a84c]" />
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[#c9a84c]">
-                          Legal Response
+                        <span className="w-2 h-2 rounded-full bg-[#93BD57]" />
+                        <span className="text-xs font-serif font-bold uppercase tracking-wider text-[#980404]">
+                          Statutory Legal Analysis
                         </span>
                       </div>
-                      <span className="text-[11px] text-[#555a6e]">
+                      <span className="text-[11px] text-[#525252]">
                         {new Date(message.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </span>
                     </div>
-
-                    {/* Insufficient Evidence Notice if applicable */}
-                    {isInsufficient && (
-                      <div className="mb-4 rounded-md border border-amber-800/40 bg-amber-950/20 p-3 flex items-start gap-2.5">
-                        <span className="text-amber-400 text-sm">⚠️</span>
-                        <p className="text-xs text-amber-200/90 leading-relaxed">
-                          <strong>Note on Statutory Coverage:</strong> The retrieved statutory sources contain limited or partial information for this inquiry. Facts stated below reflect only verified statutory provisions.
-                        </p>
-                      </div>
-                    )}
 
                     {/* Rendered Markdown Body */}
                     <MarkdownRenderer content={message.content} />
 
                     {/* Sources & Citations Section */}
                     {sources.length > 0 && (
-                      <div className="mt-6 pt-4 border-t border-[#2e3348]">
+                      <div className="mt-6 pt-4 border-t border-[#E7E2BF]">
                         <button
                           onClick={() => toggleSources(message.id)}
-                          className="flex items-center justify-between w-full text-xs font-semibold text-[#9ca3af] hover:text-[#c9a84c] transition-colors py-1"
+                          className="flex items-center justify-between w-full text-xs font-serif font-bold text-[#980404] hover:text-[#750202] transition-colors py-1"
                         >
                           <span className="flex items-center gap-1.5 uppercase tracking-wider">
-                            <DocumentIcon /> Retrieved Sources & Citations ({sources.length})
+                            <DocumentIcon /> Retrieved Legal Provisions & Citations ({sources.length})
                           </span>
-                          <span className="text-xs">
+                          <span className="text-xs text-[#4A4A4A]">
                             {isSourcesOpen ? <ChevronUpIcon /> : <ChevronDownIcon />}
                           </span>
                         </button>
@@ -665,19 +844,19 @@ export default function Home() {
             );
           })}
 
-          {/* Assistant Loading Skeleton */}
+          {/* Loading Indicator */}
           {loading && (
-            <div className="max-w-3xl mx-auto w-full rounded-xl border border-[#2e3348] bg-[#161822] p-5 sm:p-6 shadow-md">
-              <div className="flex items-center gap-3 mb-4">
-                <SpinnerIcon className="w-4 h-4 text-[#c9a84c]" />
-                <span className="text-xs font-medium text-[#c9a84c]">
-                  Searching legal provisions & analyzing statutory context…
+            <div className="max-w-3xl mx-auto w-full rounded-xl border border-[#E7E2BF] bg-[#FFFFFF] p-5 sm:p-6 shadow-xs">
+              <div className="flex items-center gap-3 mb-3">
+                <SpinnerIcon className="w-4 h-4 text-[#980404]" />
+                <span className="text-xs font-medium text-[#980404]">
+                  Consulting statutory corpus and analyzing legal provisions…
                 </span>
               </div>
-              <div className="space-y-3 animate-pulse">
-                <div className="h-4 bg-[#242836] rounded w-4/5" />
-                <div className="h-4 bg-[#242836] rounded w-full" />
-                <div className="h-4 bg-[#242836] rounded w-2/3" />
+              <div className="space-y-2.5 animate-pulse">
+                <div className="h-3.5 bg-[#FBE580]/40 rounded w-4/5" />
+                <div className="h-3.5 bg-[#FBE580]/30 rounded w-full" />
+                <div className="h-3.5 bg-[#FBE580]/20 rounded w-2/3" />
               </div>
             </div>
           )}
@@ -685,33 +864,119 @@ export default function Home() {
           <div ref={messagesEndRef} />
         </div>
 
-        {/* Input Bar & Footer */}
-        <div className="border-t border-[#2e3348] bg-[#141722]/95 backdrop-blur px-4 py-3 sm:px-8 flex-shrink-0">
-          <form onSubmit={handleSubmit} className="max-w-3xl mx-auto relative flex gap-2">
-            <div className="relative flex-1">
-              <input
-                type="text"
+        {/* ------------------------------------------------------------- */}
+        {/*  Composer with Functional Document & Image Uploads           */}
+        {/* ------------------------------------------------------------- */}
+        <div className="border-t border-[#E7E2BF] bg-[#FCFAF0] px-4 py-3 sm:px-8 flex-shrink-0">
+          <div className="max-w-3xl mx-auto">
+            {/* Hidden File Input */}
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleFileSelect}
+              accept=".pdf,.docx,.txt,.jpg,.jpeg,.png"
+              className="hidden"
+            />
+
+            {/* Upload Error Banner */}
+            {uploadError && (
+              <div className="mb-2 p-2.5 rounded-md bg-[#980404]/10 border border-[#980404]/30 text-xs text-[#980404] flex items-center justify-between">
+                <span>{uploadError}</span>
+                <button onClick={() => setUploadError(null)} className="p-1 hover:text-[#750202]">
+                  <CloseIcon className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
+            {/* Selected Attachment Preview Card */}
+            {attachedFile && (
+              <div className="mb-2 p-2.5 rounded-md bg-[#FFFDE1] border border-[#E7E2BF] flex items-center justify-between gap-3 shadow-2xs">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  {previewUrl ? (
+                    <img
+                      src={previewUrl}
+                      alt="Attachment Preview"
+                      className="w-10 h-10 object-cover rounded border border-[#E7E2BF]"
+                    />
+                  ) : (
+                    <div className="w-10 h-10 rounded bg-[#FBE580] flex items-center justify-center text-[#980404] font-bold text-xs border border-[#E7E2BF]">
+                      {attachedFile.name.split(".").pop()?.toUpperCase()}
+                    </div>
+                  )}
+
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-[#171717] truncate">{attachedFile.name}</p>
+                    <span className="text-[10px] text-[#525252] block">
+                      {(attachedFile.size / 1024).toFixed(1)} KB ·{" "}
+                      {uploading ? (
+                        <span className="text-[#980404] font-medium inline-flex items-center gap-1">
+                          <SpinnerIcon className="w-3 h-3" /> Extracting text & OCR…
+                        </span>
+                      ) : extractedData ? (
+                        <span className="text-[#2e5917] font-medium">
+                          ✓ Ready for legal analysis ({extractedData.page_count} pg)
+                        </span>
+                      ) : (
+                        "Ready"
+                      )}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={clearAttachment}
+                  className="p-1 text-[#4A4A4A] hover:text-[#980404] rounded transition-colors"
+                  title="Remove attachment"
+                >
+                  <CloseIcon className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
+            {/* Composer Form */}
+            <form onSubmit={handleSubmit} className="relative flex items-end gap-2 bg-[#FFFFFF] border border-[#E7E2BF] rounded-xl p-2 shadow-xs focus-within:border-[#980404]/50">
+              {/* Attachment Button */}
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={loading || uploading}
+                title="Attach Document or Image (PDF, DOCX, TXT, JPG, PNG)"
+                className="p-2.5 text-[#4A4A4A] hover:text-[#980404] hover:bg-[#FFFDE1] rounded-lg transition-colors flex-shrink-0 disabled:opacity-40"
+              >
+                <PaperclipIcon className="w-5 h-5" />
+              </button>
+
+              {/* Text Input */}
+              <textarea
                 value={inputQuery}
                 onChange={(e) => setInputQuery(e.target.value)}
-                placeholder="Ask about BNS, BNSS, BSA, or IPC provisions, offences, comparisons, punishments…"
+                onKeyDown={handleKeyDown}
+                placeholder={
+                  attachedFile
+                    ? "Ask a question about this document (e.g., 'Which BNS or IPC sections apply?')..."
+                    : "Ask about BNS, BNSS, BSA, or IPC provisions, compare sections, penalties…"
+                }
+                rows={1}
                 disabled={loading}
-                className="w-full rounded-xl border border-[#2e3348] bg-[#0f1117] px-4 py-3 text-sm text-[#e8e6e3] placeholder-[#555a6e] focus:outline-none focus:border-[#c9a84c]/60 focus:ring-1 focus:ring-[#c9a84c]/30 disabled:opacity-50 transition-all pr-10"
+                className="flex-1 max-h-32 resize-none bg-transparent py-2 px-1 text-sm text-[#171717] placeholder-[#717171] focus:outline-none disabled:opacity-50"
               />
-            </div>
-            <button
-              type="submit"
-              disabled={loading || !inputQuery.trim()}
-              className="flex items-center justify-center rounded-xl bg-[#c9a84c] hover:bg-[#dbb94d] disabled:bg-[#c9a84c]/30 disabled:text-[#0f1117]/50 disabled:cursor-not-allowed text-[#0f1117] font-semibold px-4 sm:px-5 transition-colors"
-              aria-label="Send inquiry"
-            >
-              {loading ? <SpinnerIcon className="w-4 h-4 text-[#0f1117]" /> : <SendIcon className="w-4 h-4" />}
-            </button>
-          </form>
 
-          {/* Legal Disclaimer Footer */}
-          <p className="max-w-3xl mx-auto text-center text-[11px] text-[#555a6e] mt-2">
-            AI responses are retrieved from BNS 2023, BNSS 2023, BSA 2023 & IPC 1860 datasets. Always cross-verify with official gazettes.
-          </p>
+              {/* Send Button */}
+              <button
+                type="submit"
+                disabled={loading || uploading || (!inputQuery.trim() && !extractedData)}
+                className="flex items-center justify-center rounded-lg bg-[#980404] hover:bg-[#7a0303] disabled:bg-[#E7E2BF] disabled:text-[#717171] text-[#FFFDE1] font-semibold p-2.5 transition-colors flex-shrink-0 shadow-2xs"
+                aria-label="Send inquiry"
+              >
+                {loading ? <SpinnerIcon className="w-4 h-4" /> : <SendIcon className="w-4 h-4" />}
+              </button>
+            </form>
+
+            <p className="text-center text-[11px] text-[#525252] mt-2">
+              Supports FIRs, complaints, legal notices & contracts · Attach PDF, Word, TXT, or photos for statutory retrieval.
+            </p>
+          </div>
         </div>
       </main>
     </div>

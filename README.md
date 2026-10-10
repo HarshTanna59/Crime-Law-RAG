@@ -1,138 +1,155 @@
 # Indian Law RAG — Intelligent Legal Question Answering & Document Retrieval
 
-A Retrieval-Augmented Generation (RAG) system for Indian law that answers legal questions grounded in real statutory data from BNS 2023, BNSS 2023, BSA 2023, and the Indian Penal Code 1860.
+A refined, high-precision Retrieval-Augmented Generation (RAG) assistant for Indian Law grounded in real statutory data from Bharatiya Nyaya Sanhita (BNS 2023), Bharatiya Nagarik Suraksha Sanhita (BNSS 2023), Bharatiya Sakshya Adhiniyam (BSA 2023), and the Indian Penal Code (IPC 1860).
 
-## Architecture
+Features document and image upload analysis (PDF, DOCX, TXT, JPG, PNG with multimodal OCR), multi-turn follow-up retention, mathematically bounded relevance scores, and an elegant Indian legal pastel interface.
 
-```
-Legal Data (JSON/JSONL/PDF)
-  → Parsing & Cleaning
-    → Metadata-Aware Chunking
-      → Gemini Embeddings (text-embedding-004)
-        → Persistent FAISS Index
-          → Runtime Query Embedding
-            → Top-K Retrieval
-              → Gemini Grounded Answer (gemini-2.0-flash)
-                → Citations & Source Cards
-                  → FastAPI Backend → Next.js Frontend
-```
+---
 
-## Data Sources
+## Key Features
 
-| Source | File | Records |
-|--------|------|---------|
-| BNS 2023 (Sections) | `bns_sections.json` | 358 |
-| BNSS 2023 (Sections) | `bnss_sections.json` | 531 |
-| BSA 2023 (Sections) | `bsa_sections.json` | 170 |
-| BNS Offence Table | `BNS_indepth.jsonl` | 459 |
-| Indian Penal Code 1860 | `1742378582_Indian_Penal_Code_1860.pdf` | 120 pages |
-| **Total Chunks** | | **1,638** |
+1. **Grounded Statutory Retrieval**:
+   - Covers all substantive offences (BNS 2023), criminal procedure (BNSS 2023), law of evidence (BSA 2023), and IPC 1860.
+   - Statute-targeted multi-section ranking ensures companion sections (e.g. BNS Section 101 definition and Section 103 punishment) are accurately retrieved.
+   - Refuses to invent statutory provisions or citations for fictional offences.
 
-## Setup
+2. **Document & Image Legal Analysis**:
+   - Upload FIRs, legal complaints, contracts, notices, and document screenshots directly from the chat composer.
+   - Native support for **PDF**, **DOCX**, **TXT**, and images (**JPG**, **JPEG**, **PNG**) with vision OCR.
+   - Grounded legal analysis: extracts stated facts, identifies applicable statutory sections, considers incident date (pre- vs post-July 1, 2024 for IPC vs BNS applicability), highlights missing evidence, and strictly refrains from guilt declarations.
 
-### 1. Install Python Dependencies
+3. **Mathematically Sound Relevance Scoring**:
+   - FAISS `IndexFlatIP` over L2-normalized vectors calculates true Cosine Similarity ($[-1.0, 1.0]$).
+   - Displayed percentages are strictly bounded ($0\% - 100\%$) alongside transparent qualitative tiers (*High Relevance*, *Medium Relevance*, *Contextual Reference*), eliminating confusing >100% scores.
 
+4. **Conversational Pastel UI**:
+   - Refined Indian legal research identity utilizing the exact pastel palette:
+     - **Main Background**: `#FFFDE1`
+     - **Soft Yellow**: `#FBE580`
+     - **Sage Green**: `#93BD57`
+     - **Deep Red**: `#980404`
+     - **Text**: `#171717`
+   - Expandable source cards displaying actual retrieved statutory text, Act, and section citations.
+
+---
+
+## Setup & Local Execution
+
+### 1. Python Environment
+
+Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Configure Environment
+### 2. Environment Configuration
 
+Copy `.env.example` to `.env` and insert your Gemini API key:
 ```bash
 cp .env.example .env
-# Edit .env and add your GEMINI_API_KEY
+# Set GEMINI_API_KEY=your_key_here
 ```
 
-### 3. Build the FAISS Index
+### 3. FAISS Index
 
+The repository includes pre-built vector indexes in `indexes/`.
+To inspect or rebuild the index from source datasets:
 ```bash
+# Inspect chunks without re-indexing
+python scripts/build_index.py --inspect
+
+# Rebuild index
 python scripts/build_index.py
 ```
 
-This ingests all data, generates Gemini embeddings, and saves the persistent FAISS index to `indexes/`.
+### 4. Run the Application
 
-### 4. Start the Backend
-
+**Terminal 1 — FastAPI Backend**:
 ```bash
 uvicorn backend.main:app --reload --port 8000
 ```
 
-### 5. Start the Frontend
-
+**Terminal 2 — Next.js Frontend**:
 ```bash
 cd frontend
 npm run dev
 ```
 
-Open http://localhost:3000
+Visit **http://localhost:3000** in your browser.
 
-## API
+---
 
-### `GET /health`
-Returns system status and index statistics.
+## Automated Verification & Tests
 
-### `POST /ask`
-```json
-{
-  "question": "What is the punishment for murder under BNS 2023?",
-  "top_k": 5
-}
+To execute the comprehensive 14-point test suite:
+```bash
+python scripts/test_comprehensive.py
 ```
 
-Returns:
-```json
-{
-  "answer": "...",
-  "sources": [
-    {
-      "source_label": "Section 103, BNS 2023",
-      "source_type": "dataset",
-      "act": "BNS 2023",
-      "chapter": "CHAPTER VI",
-      "section_number": "103",
-      "section_title": "Punishment for murder",
-      "similarity_score": 0.89,
-      "text_preview": "..."
-    }
-  ],
-  "question": "..."
-}
-```
-
-## Evaluation
-
+To run the benchmark query evaluation:
 ```bash
 python scripts/evaluate.py
 ```
 
-Runs 8 test questions derived from the real indexed data and reports pass/fail with keyword matching and source relevance checks.
+---
+
+## API Reference
+
+### `GET /health`
+Returns service status, loaded vector count, and metadata records.
+
+### `POST /upload`
+Multipart upload for `PDF`, `DOCX`, `TXT`, `JPG`, `PNG`.
+Returns extracted text, page count, and preview snippet.
+
+### `POST /ask`
+Submit legal queries with optional conversation history and attached document context.
+```json
+{
+  "question": "What is Section 103 of BNS 2023?",
+  "top_k": 5,
+  "messages": [
+    {"role": "user", "content": "Tell me about murder under BNS."}
+  ],
+  "attached_document": {
+    "filename": "complaint.pdf",
+    "file_type": "PDF",
+    "file_size": 1024,
+    "extracted_text": "...",
+    "page_count": 1
+  }
+}
+```
+
+---
 
 ## Project Structure
 
 ```
 ├── backend/
-│   ├── config.py        # Configuration & paths
-│   ├── ingestion.py     # JSON/JSONL/PDF parsing
-│   ├── embeddings.py    # Gemini embedding generation
-│   ├── retrieval.py     # FAISS index management
-│   ├── rag.py           # RAG pipeline
-│   └── main.py          # FastAPI server
+│   ├── config.py             # Model settings, paths, and quota guardrails
+│   ├── document_processor.py # PDF/DOCX/TXT extraction & Gemini Vision OCR
+│   ├── embeddings.py         # Gemini text embeddings generation
+│   ├── ingestion.py          # Legal dataset & PDF chunk loaders
+│   ├── main.py               # FastAPI server (/health, /upload, /ask)
+│   ├── rag.py                # Grounded prompt engineering & legal QA
+│   └── retrieval.py          # FAISS FlatIP search & statute reranking
+├── data/                     # Statutory JSON files & reference PDFs
+├── frontend/
+│   ├── app/
+│   │   ├── components/
+│   │   │   └── MarkdownRenderer.tsx  # Pastel legal Markdown component
+│   │   ├── globals.css               # Light pastel theme variables
+│   │   ├── layout.tsx                # App layout
+│   │   └── page.tsx                  # Conversational chatbot with upload
+│   ├── tailwind.config.ts            # Custom palette definition
+│   └── package.json
+├── indexes/                  # Persistent FAISS index & metadata
 ├── scripts/
-│   ├── ingest.py        # Data ingestion test
-│   ├── build_index.py   # Build FAISS index
-│   └── evaluate.py      # Evaluation suite
-├── frontend/            # Next.js UI
-├── data/                # Legal datasets
-├── indexes/             # Persistent FAISS index
-├── .env.example         # Environment template
-├── requirements.txt     # Python deps
+│   ├── build_index.py        # Index builder with --inspect option
+│   ├── evaluate.py           # Evaluation benchmark suite
+│   └── test_comprehensive.py # Full 14-point automated test suite
+├── .env.example
+├── requirements.txt
 └── README.md
 ```
-
-## Tech Stack
-
-- **Backend**: Python, FastAPI, PyMuPDF, FAISS, Gemini API
-- **Frontend**: Next.js, React, TypeScript, Tailwind CSS
-- **Embeddings**: Gemini text-embedding-004 (768-dim)
-- **Generation**: Gemini 2.0 Flash
-- **Index**: FAISS FlatIP (cosine similarity)
