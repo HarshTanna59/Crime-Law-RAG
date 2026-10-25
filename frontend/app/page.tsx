@@ -135,35 +135,10 @@ function ShieldIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-function HomeIcon({ className = "w-4 h-4" }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-    </svg>
-  );
-}
-
-function SettingsIcon({ className = "w-4 h-4" }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
-      <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-    </svg>
-  );
-}
-
 function ClockIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
-  );
-}
-
-function SearchIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
     </svg>
   );
 }
@@ -204,14 +179,6 @@ function CloseIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-    </svg>
-  );
-}
-
-function SunMoonIcon({ className = "w-4 h-4" }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
     </svg>
   );
 }
@@ -329,8 +296,8 @@ function SourceCard({ source, index }: { source: Source; index: number }) {
 /* ------------------------------------------------------------------ */
 /*  Main Chatbot Component                                             */
 /* ------------------------------------------------------------------ */
-const STORAGE_SESSIONS_KEY = "indian_law_rag_chat_sessions_v6";
-const STORAGE_ACTIVE_ID_KEY = "indian_law_rag_active_id_v6";
+const STORAGE_SESSIONS_KEY = "indian_law_rag_chat_sessions_v7";
+const STORAGE_ACTIVE_ID_KEY = "indian_law_rag_active_id_v7";
 
 const STARTER_PROMPTS = [
   {
@@ -684,14 +651,14 @@ export default function Home() {
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-[#171A26] text-[#F4EBDD]">
       {/* ------------------------------------------------------------- */}
-      {/*  Sidebar: Deep Ink (#171A26) with Cobalt (#2454D6) Accents     */}
+      {/*  Sidebar: Compact, Focused Legal Research Sidebar             */}
       {/* ------------------------------------------------------------- */}
       <aside
         className={`fixed inset-y-0 left-0 z-40 w-72 bg-[#171A26] border-r border-[#2A2F45] flex flex-col transition-transform duration-200 md:static md:translate-x-0 ${
           sidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
         }`}
       >
-        {/* Sidebar Header with Scale Emblem */}
+        {/* Sidebar Header with Scale Emblem & Identity */}
         <div className="p-4 border-b border-[#2A2F45] flex items-center justify-between bg-[#171A26]">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-[#2454D6]/15 text-[#2454D6] border border-[#2454D6]/30 shadow-xs">
@@ -715,7 +682,7 @@ export default function Home() {
           </button>
         </div>
 
-        {/* Primary Action Button: + New Legal Inquiry (Poolside Cobalt) */}
+        {/* Primary Action Button: + New Legal Inquiry */}
         <div className="p-3">
           <button
             onClick={handleNewChat}
@@ -726,53 +693,11 @@ export default function Home() {
           </button>
         </div>
 
-        {/* Navigation Section */}
-        <div className="px-3 py-1 space-y-0.5">
-          <button
-            onClick={() => {
-              if (activeSession && activeSession.messages.length > 0) {
-                // Focus active session
-              }
-            }}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium bg-[#2454D6]/15 text-[#F4EBDD] border border-[#2454D6]/30"
-          >
-            <HomeIcon className="w-4 h-4 text-[#2454D6]" />
-            <span>Home</span>
-          </button>
-
-          <button
-            onClick={() => handleSendMessage("Show me a summary of BNS 2023, BNSS 2023, and BSA 2023 statutory chapters.")}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-[#AAB4C5] hover:text-[#F4EBDD] hover:bg-[#1F2333]/60 transition-colors"
-          >
-            <BookIcon className="w-4 h-4 text-[#AAB4C5]" />
-            <span>Legal Library</span>
-          </button>
-
-          <button
-            onClick={() => fileInputRef.current?.click()}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-[#AAB4C5] hover:text-[#F4EBDD] hover:bg-[#1F2333]/60 transition-colors"
-          >
-            <DocumentIcon className="w-4 h-4 text-[#AAB4C5]" />
-            <span>Upload Document</span>
-          </button>
-
-          <button
-            onClick={() => alert("Indian Law RAG v2.0 · Running Gemini API + FAISS Cosine Retrieval · Statute grounded.")}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-[#AAB4C5] hover:text-[#F4EBDD] hover:bg-[#1F2333]/60 transition-colors"
-          >
-            <SettingsIcon className="w-4 h-4 text-[#AAB4C5]" />
-            <span>Settings</span>
-          </button>
-        </div>
-
-        {/* Research History Section */}
-        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#AAB4C5] px-2 mb-2">
-            <span className="flex items-center gap-1.5">
-              <ClockIcon className="w-3.5 h-3.5 text-[#2454D6]" />
-              RESEARCH HISTORY
-            </span>
-            <SearchIcon className="w-3.5 h-3.5 text-[#AAB4C5]" />
+        {/* Functional Research History */}
+        <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#AAB4C5] px-2 mb-2 flex items-center gap-1.5">
+            <ClockIcon className="w-3.5 h-3.5 text-[#2454D6]" />
+            <span>Research History ({sessions.length})</span>
           </div>
 
           {sessions.map((session) => {
@@ -841,11 +766,11 @@ export default function Home() {
           }}
         />
 
-        {/* Dark Vignette & Layered Gradient Overlays for Maximum Readability */}
+        {/* Dark Vignette & Layered Gradient Overlays for Readability */}
         <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-r from-[#171A26] via-[#171A26]/80 to-[#171A26]/60" />
         <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-[#171A26] via-transparent to-[#171A26]/70" />
 
-        {/* Top Header: Understated translucent Deep Ink surface */}
+        {/* Top Header: Clean, Purpose-Built Legal Workspace Header */}
         <header className="h-14 border-b border-[#2A2F45] bg-[#171A26]/75 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between flex-shrink-0 z-20 shadow-xs">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -865,20 +790,14 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* Theme / Mode Icon */}
-            <div className="p-1.5 rounded-full border border-[#2A2F45] bg-[#171A26] text-[#AAB4C5] hover:text-[#F4EBDD] transition-colors cursor-pointer">
-              <SunMoonIcon className="w-4 h-4" />
-            </div>
-
-            {/* User Profile Pill */}
-            <div className="flex items-center gap-2 pl-2 border-l border-[#2A2F45]">
-              <div className="w-7 h-7 rounded-full bg-[#2454D6] text-white flex items-center justify-center font-semibold text-xs shadow-xs">
-                H
-              </div>
-              <span className="text-xs font-medium text-[#F4EBDD] hidden sm:inline">Harsh Tanna</span>
-              <ChevronDownIcon className="w-3.5 h-3.5 text-[#AAB4C5] hidden sm:inline" />
-            </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleNewChat}
+              className="flex items-center gap-1.5 text-xs bg-[#1F2333] hover:border-[#2454D6] border border-[#2A2F45] text-[#F4EBDD] hover:text-[#2454D6] font-medium px-3 py-1.5 rounded-lg transition-colors"
+            >
+              <PlusIcon className="w-3.5 h-3.5 text-[#2454D6]" />
+              <span className="hidden sm:inline">New Inquiry</span>
+            </button>
           </div>
         </header>
 
