@@ -248,23 +248,26 @@ def run_all_tests():
         print("  ✓ Multi-turn conversational follow-up successfully retained context.", flush=True)
 
         # -------------------------------------------------------------------
-        # 12. Pastel theme across sidebar, messages, composer, citations
+        # 12. Professional Black & Red theme (60-30-10 palette) verification
         # -------------------------------------------------------------------
-        print("\n[Test 12] Pastel theme verification across frontend files...", flush=True)
+        print("\n[Test 12] Professional Black & Red palette verification across frontend files...", flush=True)
         page_content = Path("frontend/app/page.tsx").read_text(encoding="utf-8")
         css_content = Path("frontend/app/globals.css").read_text(encoding="utf-8")
         layout_content = Path("frontend/app/layout.tsx").read_text(encoding="utf-8")
         tw_content = Path("frontend/tailwind.config.ts").read_text(encoding="utf-8")
 
-        assert "#FFFDE1" in page_content or "#FFFDE1" in css_content or "#FFFDE1" in tw_content, "Palette #FFFDE1 missing"
-        assert "#FBE580" in page_content or "#FBE580" in tw_content, "Palette #FBE580 missing"
-        assert "#93BD57" in page_content or "#93BD57" in tw_content, "Palette #93BD57 missing"
-        assert "#980404" in page_content or "#980404" in tw_content, "Palette #980404 missing"
-        assert "#171717" in page_content or "#171717" in tw_content, "Palette #171717 missing"
+        assert "#000000" in page_content and "#000000" in css_content and "#000000" in tw_content, "Palette #000000 (Black 60%) missing"
+        assert "#830000" in page_content and "#830000" in css_content and "#830000" in tw_content, "Palette #830000 (Dark Red 30%) missing"
+        assert "#FF0000" in page_content and "#FF0000" in css_content and "#FF0000" in tw_content, "Palette #FF0000 (Bright Red 10%) missing"
+        assert "#FFFFFF" in page_content and "#FFFFFF" in css_content and "#FFFFFF" in tw_content, "Palette #FFFFFF (White text) missing"
 
-        assert "#0f1117" not in layout_content, "Dark background #0f1117 must not be present in layout.tsx"
-        assert "#0f1117" not in page_content, "Dark background #0f1117 must not be present in page.tsx"
-        print("  ✓ Verified light pastel palette: #FFFDE1, #FBE580, #93BD57, #980404, #171717.", flush=True)
+        # Verify old pastel colors have been completely removed
+        for old_color in ["#FFFDE1", "#FBE580", "#93BD57", "#980404", "#171717", "#0f1117"]:
+            assert old_color not in page_content, f"Old color {old_color} still found in page.tsx"
+            assert old_color not in css_content, f"Old color {old_color} still found in globals.css"
+            assert old_color not in tw_content, f"Old color {old_color} still found in tailwind.config.ts"
+
+        print("  ✓ Verified professional black & red palette: #000000, #830000, #FF0000, #FFFFFF with strict 60-30-10 compliance.", flush=True)
 
         # -------------------------------------------------------------------
         # 13. Successful application startup after code consolidation

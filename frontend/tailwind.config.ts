@@ -12,16 +12,18 @@ const config: Config = {
         sans: ['"Inter"', "system-ui", "-apple-system", "sans-serif"],
       },
       colors: {
-        // Required exact palette
+        // Strict Black & Red 60-30-10 Legal Palette
+        black: "#000000",        // 60% Main background
+        "dark-red": "#830000",   // 30% Sidebar, navigation, panels, cards
+        "bright-red": "#FF0000", // 10% Primary buttons, active states, highlights
+        white: "#FFFFFF",        // Text and readability
         law: {
-          bg: "#FFFDE1",      // Main background
-          yellow: "#FBE580",  // Soft yellow
-          green: "#93BD57",   // Sage green
-          red: "#980404",     // Deep red
-          text: "#171717",    // Main text
-          border: "#E7E2BF",  // Subtle border
-          surface: "#FCFAF0", // Soft surface
-          muted: "#4A4A4A",   // Secondary text
+          bg: "#000000",         // 60% Background
+          darkRed: "#830000",    // 30% Dark Red panels
+          brightRed: "#FF0000",  // 10% Bright Red highlights
+          text: "#FFFFFF",       // White text
+          border: "#830000",     // Border
+          card: "#830000",       // Cards
         },
       },
     },

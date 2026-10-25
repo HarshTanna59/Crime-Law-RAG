@@ -2,7 +2,7 @@
 
 A refined, high-precision Retrieval-Augmented Generation (RAG) assistant for Indian Law grounded in real statutory data from Bharatiya Nyaya Sanhita (BNS 2023), Bharatiya Nagarik Suraksha Sanhita (BNSS 2023), Bharatiya Sakshya Adhiniyam (BSA 2023), and the Indian Penal Code (IPC 1860).
 
-Features document and image upload analysis (PDF, DOCX, TXT, JPG, PNG with multimodal OCR), multi-turn follow-up retention, mathematically bounded relevance scores, and an elegant Indian legal pastel interface.
+Features document and image upload analysis (PDF, DOCX, TXT, JPG, PNG with multimodal OCR), multi-turn follow-up retention, mathematically bounded relevance scores, and an executive professional Black & Red Indian legal technology interface.
 
 ---
 
@@ -22,13 +22,12 @@ Features document and image upload analysis (PDF, DOCX, TXT, JPG, PNG with multi
    - FAISS `IndexFlatIP` over L2-normalized vectors calculates true Cosine Similarity ($[-1.0, 1.0]$).
    - Displayed percentages are strictly bounded ($0\% - 100\%$) alongside transparent qualitative tiers (*High Relevance*, *Medium Relevance*, *Contextual Reference*), eliminating confusing >100% scores.
 
-4. **Conversational Pastel UI**:
-   - Refined Indian legal research identity utilizing the exact pastel palette:
-     - **Main Background**: `#FFFDE1`
-     - **Soft Yellow**: `#FBE580`
-     - **Sage Green**: `#93BD57`
-     - **Deep Red**: `#980404`
-     - **Text**: `#171717`
+4. **Professional Black & Red Legal UI (60–30–10 Rule)**:
+   - High-contrast, polished legal technology interface tailored for legal research and college viva presentations:
+     - **Main Background (60%)**: `#000000` (Pure Black canvas)
+     - **Sidebar, Panels & Cards (30%)**: `#830000` (Authoritative Dark Red)
+     - **Primary Actions & Highlights (10%)**: `#FF0000` (Bright Red for CTA buttons, active state, and section markers)
+     - **Typography & Readability**: `#FFFFFF` (High-contrast pure white text)
    - Expandable source cards displaying actual retrieved statutory text, Act, and section citations.
 
 ---
