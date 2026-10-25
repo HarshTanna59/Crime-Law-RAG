@@ -160,26 +160,26 @@ function getRelevanceBadge(score: number, pct?: number, tier?: string) {
 
   if (percentage >= 70) {
     return {
-      bg: "bg-[#FF0000]",
-      text: "text-[#FFFFFF]",
-      border: "border-[#FF0000]",
+      bg: "bg-[#C6A15B]/15",
+      text: "text-[#C6A15B]",
+      border: "border-[#C6A15B]/50",
       label,
       percentage,
     };
   }
   if (percentage >= 55) {
     return {
-      bg: "bg-[#830000]",
-      text: "text-[#FFFFFF]",
-      border: "border-[#FFFFFF]",
+      bg: "bg-[#172338]",
+      text: "text-[#F4F1E8]",
+      border: "border-[#2B374A]",
       label,
       percentage,
     };
   }
   return {
-    bg: "bg-[#000000]",
-    text: "text-[#FFFFFF]",
-    border: "border-[#830000]",
+    bg: "bg-[#0B1220]",
+    text: "text-[#AAB4C5]",
+    border: "border-[#2B374A]",
     label,
     percentage,
   };
@@ -195,18 +195,18 @@ function SourceCard({ source, index }: { source: Source; index: number }) {
   const fullText = source.original_text || source.text_preview;
 
   return (
-    <div className="rounded-md border border-[#000000] bg-[#000000] p-3.5 sm:p-4 hover:border-[#FF0000] transition-colors shadow-sm">
-      <div className="flex items-start justify-between gap-3 mb-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[#830000] text-[#FFFFFF] text-xs font-semibold flex items-center justify-center font-serif border border-[#FF0000]/50">
+    <div className="rounded-xl border border-[#2B374A] bg-[#0B1220] p-4 hover:border-[#C6A15B]/50 transition-colors shadow-xs">
+      <div className="flex items-start justify-between gap-3 mb-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="flex-shrink-0 w-5 h-5 rounded-md bg-[#172338] text-[#C6A15B] text-xs font-semibold flex items-center justify-center font-serif border border-[#2B374A]">
             {index + 1}
           </span>
-          <h4 className="text-xs sm:text-sm font-semibold text-[#FFFFFF] truncate font-serif">
+          <h4 className="text-xs sm:text-sm font-semibold text-[#F4F1E8] truncate font-serif">
             {source.source_label}
           </h4>
         </div>
         <div className="flex items-center gap-1.5 flex-shrink-0">
-          <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${badge.bg} ${badge.text} ${badge.border}`}>
+          <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded border ${badge.bg} ${badge.text} ${badge.border}`}>
             {badge.label} ({badge.percentage}%)
           </span>
         </div>
@@ -214,42 +214,42 @@ function SourceCard({ source, index }: { source: Source; index: number }) {
 
       <div className="flex flex-wrap gap-1.5 mb-2.5">
         {source.act && (
-          <span className="inline-flex items-center gap-1 text-[11px] bg-[#830000] text-[#FFFFFF] px-2 py-0.5 rounded border border-[#830000]">
+          <span className="inline-flex items-center gap-1 text-[11px] bg-[#172338] text-[#AAB4C5] px-2 py-0.5 rounded-md border border-[#2B374A]">
             <DocumentIcon /> {source.act}
           </span>
         )}
         {source.chapter && (
-          <span className="text-[11px] bg-[#830000] text-[#FFFFFF] px-2 py-0.5 rounded border border-[#830000]">
+          <span className="text-[11px] bg-[#172338] text-[#AAB4C5] px-2 py-0.5 rounded-md border border-[#2B374A]">
             {source.chapter}
           </span>
         )}
         {source.section_number && (
-          <span className="text-[11px] bg-[#FF0000] text-[#FFFFFF] font-semibold px-2 py-0.5 rounded border border-[#FF0000]">
+          <span className="text-[11px] bg-[#0B1220] text-[#C6A15B] font-semibold px-2 py-0.5 rounded-md border border-[#C6A15B]/40">
             § Section {source.section_number}
           </span>
         )}
         {source.page_number !== undefined && source.page_number !== null && (
-          <span className="text-[11px] bg-[#830000] text-[#FFFFFF] px-2 py-0.5 rounded border border-[#830000]">
+          <span className="text-[11px] bg-[#172338] text-[#AAB4C5] px-2 py-0.5 rounded-md border border-[#2B374A]">
             Page {source.page_number}
           </span>
         )}
       </div>
 
       {source.section_title && (
-        <p className="text-xs font-semibold text-[#FFFFFF] mb-1.5 border-l-2 border-[#FF0000] pl-2">
+        <p className="text-xs font-medium text-[#F4F1E8] mb-1.5 border-l-2 border-[#C6A15B] pl-2.5 py-0.5">
           {source.section_title}
         </p>
       )}
 
       {fullText && (
         <div className="mt-1">
-          <p className={`text-xs text-[#FFFFFF]/90 leading-relaxed ${expanded ? "whitespace-pre-line" : "line-clamp-2"}`}>
+          <p className={`text-xs text-[#AAB4C5] leading-relaxed ${expanded ? "whitespace-pre-line text-[#F4F1E8]" : "line-clamp-2"}`}>
             {expanded ? fullText : source.text_preview}
           </p>
           {fullText.length > 140 && (
             <button
               onClick={() => setExpanded(!expanded)}
-              className="text-[11px] text-[#FF0000] hover:text-[#FFFFFF] mt-1.5 font-medium transition-colors flex items-center gap-1"
+              className="text-[11px] text-[#C6A15B] hover:text-[#e4c07c] mt-1.5 font-medium transition-colors flex items-center gap-1"
             >
               <span>{expanded ? "Show less" : "Read full statutory passage"}</span>
               {expanded ? <ChevronUpIcon className="w-3 h-3" /> : <ChevronDownIcon className="w-3 h-3" />}
@@ -264,8 +264,8 @@ function SourceCard({ source, index }: { source: Source; index: number }) {
 /* ------------------------------------------------------------------ */
 /*  Main Chatbot Component                                             */
 /* ------------------------------------------------------------------ */
-const STORAGE_SESSIONS_KEY = "indian_law_rag_chat_sessions_v4";
-const STORAGE_ACTIVE_ID_KEY = "indian_law_rag_active_id_v4";
+const STORAGE_SESSIONS_KEY = "indian_law_rag_chat_sessions_v5";
+const STORAGE_ACTIVE_ID_KEY = "indian_law_rag_active_id_v5";
 
 const STARTER_PROMPTS = [
   "What is the punishment for murder under BNS 2023?",
@@ -601,53 +601,53 @@ export default function Home() {
   }
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#000000] text-[#FFFFFF]">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#0B1220] text-[#F4F1E8]">
       {/* ------------------------------------------------------------- */}
-      {/*  Sidebar: 30% Dark Red (#830000) Legal Navigation             */}
+      {/*  Sidebar: 30% Deep Slate Blue (#172338) Legal Navigation       */}
       {/* ------------------------------------------------------------- */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-72 bg-[#830000] border-r border-[#000000] flex flex-col transition-transform duration-300 md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-72 bg-[#172338] border-r border-[#2B374A] flex flex-col transition-transform duration-200 md:static md:translate-x-0 ${
           sidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
         }`}
       >
         {/* Sidebar Header */}
-        <div className="p-4 border-b border-[#000000] flex items-center justify-between bg-[#830000]">
-          <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-md bg-[#000000] text-[#FF0000] border border-[#FF0000]/40">
+        <div className="p-4 border-b border-[#2B374A] flex items-center justify-between bg-[#172338]">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-[#0B1220] text-[#C6A15B] border border-[#2B374A] shadow-xs">
               <ScaleEmblem className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-serif font-bold text-[#FFFFFF] tracking-tight">
+              <h2 className="text-sm font-serif font-semibold text-[#F4F1E8] tracking-tight">
                 Indian Law Assistant
               </h2>
-              <span className="text-[10px] text-[#FFFFFF]/80 block font-sans tracking-wide">
+              <span className="text-[10px] text-[#AAB4C5] block font-sans tracking-wider uppercase font-medium">
                 BNS · BNSS · BSA · IPC
               </span>
             </div>
           </div>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden text-[#FFFFFF] hover:text-[#FF0000] p-1 transition-colors"
+            className="md:hidden text-[#AAB4C5] hover:text-[#F4F1E8] p-1 transition-colors"
             aria-label="Close sidebar"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 
-        {/* New Chat Button (10% Bright Red CTA) */}
+        {/* New Chat Button (Champagne Gold Action) */}
         <div className="p-3">
           <button
             onClick={handleNewChat}
-            className="w-full flex items-center justify-center gap-2 rounded-md bg-[#FF0000] hover:bg-[#830000] hover:border hover:border-[#FF0000] text-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition-all shadow-md"
+            className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#C6A15B] hover:bg-[#b8924b] text-[#0B1220] px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition-all shadow-sm"
           >
-            <PlusIcon className="w-4 h-4 text-[#FFFFFF]" />
+            <PlusIcon className="w-4 h-4 text-[#0B1220]" />
             <span>New Legal Inquiry</span>
           </button>
         </div>
 
         {/* Conversation List */}
         <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#FFFFFF]/75 px-2 mb-1.5 font-serif">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#AAB4C5] px-2 mb-2 font-sans">
             Research History ({sessions.length})
           </div>
 
@@ -660,22 +660,22 @@ export default function Home() {
                   setActiveSessionId(session.id);
                   setSidebarOpen(false);
                 }}
-                className={`group flex items-center justify-between px-3 py-2.5 rounded-md cursor-pointer text-xs sm:text-sm transition-colors border ${
+                className={`group flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer text-xs sm:text-sm transition-all border ${
                   isActive
-                    ? "bg-[#000000] text-[#FFFFFF] border-l-4 border-l-[#FF0000] border-y border-r border-[#000000] font-semibold"
-                    : "text-[#FFFFFF]/90 hover:bg-[#000000]/40 hover:text-[#FFFFFF] border-transparent"
+                    ? "bg-[#0B1220] text-[#F4F1E8] border-[#2B374A] border-l-2 border-l-[#C6A15B] font-medium shadow-xs"
+                    : "text-[#AAB4C5] hover:bg-[#0B1220]/60 hover:text-[#F4F1E8] border-transparent"
                 }`}
               >
                 <div className="min-w-0 flex-1 pr-2">
-                  <p className="truncate">{session.title}</p>
-                  <span className="text-[10px] text-[#FFFFFF]/70 block font-normal">
+                  <p className="truncate leading-snug">{session.title}</p>
+                  <span className="text-[10px] text-[#AAB4C5]/70 block font-normal mt-0.5">
                     {session.messages.length} message{session.messages.length === 1 ? "" : "s"}
                   </span>
                 </div>
                 <button
                   title="Delete chat"
                   onClick={(e) => handleDeleteSession(e, session.id)}
-                  className="opacity-0 group-hover:opacity-100 hover:text-[#FF0000] p-1 transition-opacity text-[#FFFFFF]/70"
+                  className="opacity-0 group-hover:opacity-100 hover:text-[#C6A15B] p-1 transition-opacity text-[#AAB4C5]"
                 >
                   <TrashIcon className="w-3.5 h-3.5" />
                 </button>
@@ -685,8 +685,8 @@ export default function Home() {
         </div>
 
         {/* Statutory Legal Disclaimer */}
-        <div className="p-3 border-t border-[#000000] bg-[#830000]">
-          <p className="text-[10px] text-[#FFFFFF]/80 leading-tight text-center">
+        <div className="p-3.5 border-t border-[#2B374A] bg-[#172338]">
+          <p className="text-[10px] text-[#AAB4C5] leading-normal text-center">
             Statutory AI Grounding. Does not constitute formal legal counsel. Verify with official gazettes.
           </p>
         </div>
@@ -696,29 +696,29 @@ export default function Home() {
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 z-30 bg-[#000000]/80 md:hidden"
+          className="fixed inset-0 z-30 bg-[#0B1220]/80 backdrop-blur-xs md:hidden"
         />
       )}
 
       {/* ------------------------------------------------------------- */}
-      {/*  Main Chat Area: 60% Black (#000000) Canvas                   */}
+      {/*  Main Chat Area: 60% Midnight Navy (#0B1220) Canvas           */}
       {/* ------------------------------------------------------------- */}
-      <main className="flex-1 flex flex-col h-full min-w-0 bg-[#000000] relative">
-        {/* Top Header: 30% Dark Red (#830000) */}
-        <header className="h-14 border-b border-[#000000] bg-[#830000] px-4 flex items-center justify-between flex-shrink-0 z-20 shadow-sm">
+      <main className="flex-1 flex flex-col h-full min-w-0 bg-[#0B1220] relative">
+        {/* Top Header: 30% Deep Slate Blue (#172338) with subtle border */}
+        <header className="h-14 border-b border-[#2B374A] bg-[#172338] px-4 flex items-center justify-between flex-shrink-0 z-20 shadow-xs">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="md:hidden p-1.5 rounded-md hover:bg-[#000000]/40 text-[#FFFFFF]"
+              className="md:hidden p-1.5 rounded-lg hover:bg-[#0B1220] text-[#AAB4C5] hover:text-[#F4F1E8]"
               aria-label="Open sidebar"
             >
               <MenuIcon className="w-5 h-5" />
             </button>
             <div className="truncate">
-              <h1 className="text-sm sm:text-base font-serif font-bold text-[#FFFFFF] truncate">
+              <h1 className="text-sm sm:text-base font-serif font-semibold text-[#F4F1E8] truncate">
                 {activeSession?.title || "Indian Law Assistant"}
               </h1>
-              <p className="text-[11px] text-[#FFFFFF]/80 hidden sm:block">
+              <p className="text-[11px] text-[#AAB4C5] hidden sm:block">
                 Statutory RAG Analysis · BNS 2023 · BNSS 2023 · BSA 2023 · IPC 1860
               </p>
             </div>
@@ -727,39 +727,39 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <button
               onClick={handleNewChat}
-              className="flex items-center gap-1.5 text-xs bg-[#000000] hover:bg-[#FF0000] border border-[#FF0000] text-[#FFFFFF] font-medium px-3 py-1.5 rounded-md transition-colors"
+              className="flex items-center gap-1.5 text-xs bg-[#0B1220] hover:border-[#C6A15B] border border-[#2B374A] text-[#F4F1E8] hover:text-[#C6A15B] font-medium px-3 py-1.5 rounded-lg transition-colors"
             >
-              <PlusIcon className="w-3.5 h-3.5 text-[#FF0000] group-hover:text-[#FFFFFF]" />
+              <PlusIcon className="w-3.5 h-3.5 text-[#C6A15B]" />
               <span className="hidden sm:inline">New Chat</span>
             </button>
           </div>
         </header>
 
         {/* Message Thread */}
-        <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 space-y-6 bg-[#000000]">
+        <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 space-y-6 bg-[#0B1220]">
           {/* Empty State / Welcome Hero */}
           {activeSession && activeSession.messages.length === 0 && (
-            <div className="max-w-2xl mx-auto text-center py-8 sm:py-14">
-              <div className="inline-flex p-3 rounded-xl bg-[#830000] text-[#FF0000] border border-[#830000] mb-3 shadow-md">
+            <div className="max-w-2xl mx-auto text-center py-10 sm:py-16">
+              <div className="inline-flex p-3 rounded-2xl bg-[#172338] text-[#C6A15B] border border-[#2B374A] mb-4 shadow-sm">
                 <ScaleEmblem className="w-8 h-8" />
               </div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold text-[#FFFFFF] mb-2 tracking-tight">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-[#F4F1E8] mb-2.5 tracking-tight">
                 Indian Law RAG Assistant
               </h2>
-              <p className="text-xs sm:text-sm text-[#FFFFFF]/85 max-w-lg mx-auto mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#AAB4C5] max-w-lg mx-auto mb-8 leading-relaxed">
                 Consult statutory provisions across Bharatiya Nyaya Sanhita (BNS 2023), BNSS 2023, BSA 2023, and IPC 1860. Upload legal notices, FIRs, complaints, or contracts for grounded legal analysis.
               </p>
 
-              {/* Starter Question Cards: 30% Dark Red (#830000) Cards */}
+              {/* Starter Question Cards: Deep Slate Blue (#172338) with subtle slate borders */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto text-left">
                 {STARTER_PROMPTS.map((prompt, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSendMessage(prompt)}
-                    className="p-3.5 rounded-md border border-[#830000] bg-[#830000] hover:border-[#FF0000] hover:bg-[#830000]/90 text-xs text-[#FFFFFF] transition-all flex items-start gap-2.5 text-left group shadow-sm"
+                    className="p-4 rounded-xl border border-[#2B374A] bg-[#172338] hover:border-[#C6A15B]/70 hover:bg-[#1a2942] text-xs text-[#F4F1E8] transition-all flex items-start gap-2.5 text-left group shadow-xs"
                   >
-                    <span className="text-[#FF0000] font-bold text-sm">§</span>
-                    <span className="font-medium leading-snug">{prompt}</span>
+                    <span className="text-[#C6A15B] font-serif font-bold text-sm">§</span>
+                    <span className="font-medium leading-snug group-hover:text-[#F4F1E8]">{prompt}</span>
                   </button>
                 ))}
               </div>
@@ -780,14 +780,14 @@ export default function Home() {
               >
                 {/* User Message Bubble */}
                 {isUser ? (
-                  <div className="max-w-[85%] sm:max-w-[80%] rounded-xl rounded-tr-xs bg-[#830000] border border-[#FF0000] px-4 py-3 text-sm sm:text-[15px] text-[#FFFFFF] leading-relaxed shadow-md">
+                  <div className="max-w-[85%] sm:max-w-[80%] rounded-2xl rounded-tr-sm bg-[#172338] border border-[#2B374A] px-4 py-3 text-sm sm:text-[15px] text-[#F4F1E8] leading-relaxed shadow-sm">
                     {/* Attached Document Indicator in User Bubble */}
                     {attachedDoc && (
-                      <div className="mb-2 p-2 rounded bg-[#000000] border border-[#830000] flex items-center gap-2 text-xs text-[#FFFFFF]">
-                        <span className="text-[#FF0000] font-bold"><DocumentIcon /></span>
+                      <div className="mb-2 p-2.5 rounded-lg bg-[#0B1220] border border-[#2B374A] flex items-center gap-2.5 text-xs text-[#F4F1E8]">
+                        <span className="text-[#C6A15B] font-bold"><DocumentIcon /></span>
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold truncate text-[#FFFFFF]">{attachedDoc.filename}</p>
-                          <span className="text-[10px] text-[#FFFFFF]/75">
+                          <p className="font-medium truncate text-[#F4F1E8]">{attachedDoc.filename}</p>
+                          <span className="text-[10px] text-[#AAB4C5]">
                             {attachedDoc.file_type} · {(attachedDoc.file_size / 1024).toFixed(1)} KB · {attachedDoc.page_count} page{attachedDoc.page_count === 1 ? "" : "s"}
                           </span>
                         </div>
@@ -796,17 +796,17 @@ export default function Home() {
                     <p className="whitespace-pre-wrap">{message.content}</p>
                   </div>
                 ) : (
-                  /* Assistant Legal Response Card: 30% Dark Red (#830000) */
-                  <div className="w-full rounded-xl border border-[#830000] bg-[#830000] p-5 sm:p-6 shadow-md text-[#FFFFFF]">
+                  /* Assistant Legal Response Card: 30% Deep Slate Blue (#172338) */
+                  <div className="w-full rounded-2xl border border-[#2B374A] bg-[#172338] p-5 sm:p-6 shadow-sm text-[#F4F1E8]">
                     {/* Assistant Header */}
-                    <div className="flex items-center justify-between border-b border-[#000000] pb-3 mb-4">
+                    <div className="flex items-center justify-between border-b border-[#2B374A] pb-3 mb-4">
                       <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-[#FF0000]" />
-                        <span className="text-xs font-serif font-bold uppercase tracking-wider text-[#FFFFFF]">
+                        <span className="w-2 h-2 rounded-full bg-[#C6A15B]" />
+                        <span className="text-xs font-serif font-semibold uppercase tracking-wider text-[#C6A15B]">
                           Statutory Legal Analysis
                         </span>
                       </div>
-                      <span className="text-[11px] text-[#FFFFFF]/80">
+                      <span className="text-[11px] text-[#AAB4C5]">
                         {new Date(message.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </span>
                     </div>
@@ -816,15 +816,15 @@ export default function Home() {
 
                     {/* Sources & Citations Section */}
                     {sources.length > 0 && (
-                      <div className="mt-6 pt-4 border-t border-[#000000]">
+                      <div className="mt-6 pt-4 border-t border-[#2B374A]">
                         <button
                           onClick={() => toggleSources(message.id)}
-                          className="flex items-center justify-between w-full text-xs font-serif font-bold text-[#FFFFFF] hover:text-[#FF0000] transition-colors py-1"
+                          className="flex items-center justify-between w-full text-xs font-serif font-semibold text-[#C6A15B] hover:text-[#e4c07c] transition-colors py-1"
                         >
                           <span className="flex items-center gap-1.5 uppercase tracking-wider">
                             <DocumentIcon /> Retrieved Legal Provisions & Citations ({sources.length})
                           </span>
-                          <span className="text-xs text-[#FFFFFF]">
+                          <span className="text-xs text-[#AAB4C5]">
                             {isSourcesOpen ? <ChevronUpIcon /> : <ChevronDownIcon />}
                           </span>
                         </button>
@@ -846,17 +846,17 @@ export default function Home() {
 
           {/* Loading Indicator */}
           {loading && (
-            <div className="max-w-3xl mx-auto w-full rounded-xl border border-[#830000] bg-[#830000] p-5 sm:p-6 shadow-md">
+            <div className="max-w-3xl mx-auto w-full rounded-2xl border border-[#2B374A] bg-[#172338] p-5 sm:p-6 shadow-sm">
               <div className="flex items-center gap-3 mb-3">
-                <SpinnerIcon className="w-4 h-4 text-[#FF0000]" />
-                <span className="text-xs font-medium text-[#FFFFFF]">
+                <SpinnerIcon className="w-4 h-4 text-[#C6A15B]" />
+                <span className="text-xs font-medium text-[#F4F1E8]">
                   Consulting statutory corpus and analyzing legal provisions…
                 </span>
               </div>
               <div className="space-y-2.5 animate-pulse">
-                <div className="h-3.5 bg-[#000000] border border-[#830000] rounded w-4/5" />
-                <div className="h-3.5 bg-[#000000] border border-[#830000] rounded w-full" />
-                <div className="h-3.5 bg-[#000000] border border-[#830000] rounded w-2/3" />
+                <div className="h-3 bg-[#0B1220] border border-[#2B374A] rounded-md w-4/5" />
+                <div className="h-3 bg-[#0B1220] border border-[#2B374A] rounded-md w-full" />
+                <div className="h-3 bg-[#0B1220] border border-[#2B374A] rounded-md w-2/3" />
               </div>
             </div>
           )}
@@ -867,7 +867,7 @@ export default function Home() {
         {/* ------------------------------------------------------------- */}
         {/*  Composer with Functional Document & Image Uploads           */}
         {/* ------------------------------------------------------------- */}
-        <div className="border-t border-[#830000] bg-[#000000] px-4 py-3 sm:px-8 flex-shrink-0">
+        <div className="border-t border-[#2B374A] bg-[#0B1220] px-4 py-4 sm:px-8 flex-shrink-0">
           <div className="max-w-3xl mx-auto">
             {/* Hidden File Input */}
             <input
@@ -880,9 +880,9 @@ export default function Home() {
 
             {/* Upload Error Banner */}
             {uploadError && (
-              <div className="mb-2 p-2.5 rounded-md bg-[#830000] border border-[#FF0000] text-xs text-[#FFFFFF] flex items-center justify-between">
+              <div className="mb-3 p-3 rounded-xl bg-[#172338] border border-[#C6A15B]/50 text-xs text-[#F4F1E8] flex items-center justify-between">
                 <span>{uploadError}</span>
-                <button onClick={() => setUploadError(null)} className="p-1 hover:text-[#FF0000]">
+                <button onClick={() => setUploadError(null)} className="p-1 hover:text-[#C6A15B] text-[#AAB4C5]">
                   <CloseIcon className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -890,30 +890,30 @@ export default function Home() {
 
             {/* Selected Attachment Preview Card */}
             {attachedFile && (
-              <div className="mb-2 p-2.5 rounded-md bg-[#830000] border border-[#FF0000] flex items-center justify-between gap-3 shadow-md">
+              <div className="mb-3 p-2.5 rounded-xl bg-[#172338] border border-[#2B374A] flex items-center justify-between gap-3 shadow-xs">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {previewUrl ? (
                     <img
                       src={previewUrl}
                       alt="Attachment Preview"
-                      className="w-10 h-10 object-cover rounded border border-[#000000]"
+                      className="w-10 h-10 object-cover rounded-lg border border-[#2B374A]"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded bg-[#000000] flex items-center justify-center text-[#FF0000] font-bold text-xs border border-[#830000]">
+                    <div className="w-10 h-10 rounded-lg bg-[#0B1220] flex items-center justify-center text-[#C6A15B] font-bold text-xs border border-[#2B374A]">
                       {attachedFile.name.split(".").pop()?.toUpperCase()}
                     </div>
                   )}
 
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#FFFFFF] truncate">{attachedFile.name}</p>
-                    <span className="text-[10px] text-[#FFFFFF]/80 block">
+                    <p className="text-xs font-semibold text-[#F4F1E8] truncate">{attachedFile.name}</p>
+                    <span className="text-[10px] text-[#AAB4C5] block">
                       {(attachedFile.size / 1024).toFixed(1)} KB ·{" "}
                       {uploading ? (
-                        <span className="text-[#FF0000] font-medium inline-flex items-center gap-1">
+                        <span className="text-[#C6A15B] font-medium inline-flex items-center gap-1">
                           <SpinnerIcon className="w-3 h-3" /> Extracting text & OCR…
                         </span>
                       ) : extractedData ? (
-                        <span className="text-[#FFFFFF] font-medium">
+                        <span className="text-[#C6A15B] font-medium">
                           ✓ Ready for legal analysis ({extractedData.page_count} pg)
                         </span>
                       ) : (
@@ -926,7 +926,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={clearAttachment}
-                  className="p-1 text-[#FFFFFF] hover:text-[#FF0000] rounded transition-colors"
+                  className="p-1 text-[#AAB4C5] hover:text-[#F4F1E8] rounded transition-colors"
                   title="Remove attachment"
                 >
                   <CloseIcon className="w-4 h-4" />
@@ -934,15 +934,15 @@ export default function Home() {
               </div>
             )}
 
-            {/* Composer Form: 30% Dark Red (#830000) Panel with 10% Bright Red Focus */}
-            <form onSubmit={handleSubmit} className="relative flex items-end gap-2 bg-[#830000] border border-[#830000] rounded-xl p-2 shadow-md focus-within:border-[#FF0000]">
+            {/* Composer Form: 30% Deep Slate Blue (#172338) with Gold Focus */}
+            <form onSubmit={handleSubmit} className="relative flex items-end gap-2 bg-[#172338] border border-[#2B374A] rounded-2xl p-2.5 shadow-sm focus-within:border-[#C6A15B]/80 transition-colors">
               {/* Attachment Button */}
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={loading || uploading}
                 title="Attach Document or Image (PDF, DOCX, TXT, JPG, PNG)"
-                className="p-2.5 text-[#FFFFFF] hover:text-[#FF0000] hover:bg-[#000000]/40 rounded-lg transition-colors flex-shrink-0 disabled:opacity-40"
+                className="p-2.5 text-[#AAB4C5] hover:text-[#C6A15B] hover:bg-[#0B1220]/50 rounded-xl transition-colors flex-shrink-0 disabled:opacity-40"
               >
                 <PaperclipIcon className="w-5 h-5" />
               </button>
@@ -959,21 +959,21 @@ export default function Home() {
                 }
                 rows={1}
                 disabled={loading}
-                className="flex-1 max-h-32 resize-none bg-transparent py-2 px-1 text-sm text-[#FFFFFF] placeholder-[#FFFFFF]/60 focus:outline-none disabled:opacity-50"
+                className="flex-1 max-h-32 resize-none bg-transparent py-2 px-1 text-sm text-[#F4F1E8] placeholder-[#AAB4C5]/60 focus:outline-none disabled:opacity-50"
               />
 
-              {/* Send Button: 10% Bright Red (#FF0000) Primary Action */}
+              {/* Send Button: Champagne Gold (#C6A15B) Primary Action */}
               <button
                 type="submit"
                 disabled={loading || uploading || (!inputQuery.trim() && !extractedData)}
-                className="flex items-center justify-center rounded-lg bg-[#FF0000] hover:bg-[#830000] hover:border hover:border-[#FF0000] disabled:bg-[#000000] disabled:text-[#FFFFFF]/40 text-[#FFFFFF] font-semibold p-2.5 transition-colors flex-shrink-0 shadow-md"
+                className="flex items-center justify-center rounded-xl bg-[#C6A15B] hover:bg-[#b8924b] disabled:bg-[#2B374A] disabled:text-[#AAB4C5]/40 text-[#0B1220] font-semibold p-2.5 transition-colors flex-shrink-0 shadow-sm"
                 aria-label="Send inquiry"
               >
-                {loading ? <SpinnerIcon className="w-4 h-4 text-[#FFFFFF]" /> : <SendIcon className="w-4 h-4 text-[#FFFFFF]" />}
+                {loading ? <SpinnerIcon className="w-4 h-4 text-[#0B1220]" /> : <SendIcon className="w-4 h-4 text-[#0B1220]" />}
               </button>
             </form>
 
-            <p className="text-center text-[11px] text-[#FFFFFF]/75 mt-2">
+            <p className="text-center text-[11px] text-[#AAB4C5]/75 mt-2.5">
               Supports FIRs, complaints, legal notices & contracts · Attach PDF, Word, TXT, or photos for statutory retrieval.
             </p>
           </div>

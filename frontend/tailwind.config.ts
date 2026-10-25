@@ -12,18 +12,20 @@ const config: Config = {
         sans: ['"Inter"', "system-ui", "-apple-system", "sans-serif"],
       },
       colors: {
-        // Strict Black & Red 60-30-10 Legal Palette
-        black: "#000000",        // 60% Main background
-        "dark-red": "#830000",   // 30% Sidebar, navigation, panels, cards
-        "bright-red": "#FF0000", // 10% Primary buttons, active states, highlights
-        white: "#FFFFFF",        // Text and readability
-        law: {
-          bg: "#000000",         // 60% Background
-          darkRed: "#830000",    // 30% Dark Red panels
-          brightRed: "#FF0000",  // 10% Bright Red highlights
-          text: "#FFFFFF",       // White text
-          border: "#830000",     // Border
-          card: "#830000",       // Cards
+        // Premium Legal-Tech Palette (60-30-10 Rule)
+        navy: "#0B1220",        // 60% Midnight navy main background
+        "slate-blue": "#172338", // 30% Deep slate blue (sidebar, cards, panels)
+        gold: "#C6A15B",        // 10% Champagne gold (primary actions, icons, highlights)
+        ivory: "#F4F1E8",       // Soft ivory primary text
+        "cool-grey": "#AAB4C5", // Cool grey secondary text
+        slate: "#2B374A",       // Slate borders and dividers
+        legal: {
+          bg: "#0B1220",
+          panel: "#172338",
+          accent: "#C6A15B",
+          text: "#F4F1E8",
+          muted: "#AAB4C5",
+          border: "#2B374A",
         },
       },
     },

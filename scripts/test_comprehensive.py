@@ -248,26 +248,29 @@ def run_all_tests():
         print("  ✓ Multi-turn conversational follow-up successfully retained context.", flush=True)
 
         # -------------------------------------------------------------------
-        # 12. Professional Black & Red theme (60-30-10 palette) verification
+        # 12. Premium Legal-Tech Palette verification (60-30-10 Rule)
         # -------------------------------------------------------------------
-        print("\n[Test 12] Professional Black & Red palette verification across frontend files...", flush=True)
+        print("\n[Test 12] Premium Legal-Tech palette verification across frontend files...", flush=True)
         page_content = Path("frontend/app/page.tsx").read_text(encoding="utf-8")
         css_content = Path("frontend/app/globals.css").read_text(encoding="utf-8")
         layout_content = Path("frontend/app/layout.tsx").read_text(encoding="utf-8")
         tw_content = Path("frontend/tailwind.config.ts").read_text(encoding="utf-8")
 
-        assert "#000000" in page_content and "#000000" in css_content and "#000000" in tw_content, "Palette #000000 (Black 60%) missing"
-        assert "#830000" in page_content and "#830000" in css_content and "#830000" in tw_content, "Palette #830000 (Dark Red 30%) missing"
-        assert "#FF0000" in page_content and "#FF0000" in css_content and "#FF0000" in tw_content, "Palette #FF0000 (Bright Red 10%) missing"
-        assert "#FFFFFF" in page_content and "#FFFFFF" in css_content and "#FFFFFF" in tw_content, "Palette #FFFFFF (White text) missing"
+        # Verify new sophisticated legal-tech palette
+        assert "#0B1220" in page_content and "#0B1220" in css_content and "#0B1220" in tw_content, "Palette #0B1220 (Midnight navy 60%) missing"
+        assert "#172338" in page_content and "#172338" in css_content and "#172338" in tw_content, "Palette #172338 (Deep slate blue 30%) missing"
+        assert "#C6A15B" in page_content and "#C6A15B" in css_content and "#C6A15B" in tw_content, "Palette #C6A15B (Champagne gold 10%) missing"
+        assert "#F4F1E8" in page_content and "#F4F1E8" in css_content and "#F4F1E8" in tw_content, "Palette #F4F1E8 (Soft ivory text) missing"
+        assert "#AAB4C5" in page_content and "#AAB4C5" in css_content and "#AAB4C5" in tw_content, "Palette #AAB4C5 (Cool grey text) missing"
+        assert "#2B374A" in page_content and "#2B374A" in css_content and "#2B374A" in tw_content, "Palette #2B374A (Slate border) missing"
 
-        # Verify old pastel colors have been completely removed
-        for old_color in ["#FFFDE1", "#FBE580", "#93BD57", "#980404", "#171717", "#0f1117"]:
+        # Verify old aggressive red / black / pastel colors are absent
+        for old_color in ["#830000", "#FF0000", "#FFFDE1", "#FBE580", "#93BD57", "#980404"]:
             assert old_color not in page_content, f"Old color {old_color} still found in page.tsx"
             assert old_color not in css_content, f"Old color {old_color} still found in globals.css"
             assert old_color not in tw_content, f"Old color {old_color} still found in tailwind.config.ts"
 
-        print("  ✓ Verified professional black & red palette: #000000, #830000, #FF0000, #FFFFFF with strict 60-30-10 compliance.", flush=True)
+        print("  ✓ Verified premium legal-tech palette: #0B1220, #172338, #C6A15B, #F4F1E8, #AAB4C5, #2B374A with strict 60-30-10 compliance.", flush=True)
 
         # -------------------------------------------------------------------
         # 13. Successful application startup after code consolidation

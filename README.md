@@ -22,12 +22,14 @@ Features document and image upload analysis (PDF, DOCX, TXT, JPG, PNG with multi
    - FAISS `IndexFlatIP` over L2-normalized vectors calculates true Cosine Similarity ($[-1.0, 1.0]$).
    - Displayed percentages are strictly bounded ($0\% - 100\%$) alongside transparent qualitative tiers (*High Relevance*, *Medium Relevance*, *Contextual Reference*), eliminating confusing >100% scores.
 
-4. **Professional Black & Red Legal UI (60–30–10 Rule)**:
-   - High-contrast, polished legal technology interface tailored for legal research and college viva presentations:
-     - **Main Background (60%)**: `#000000` (Pure Black canvas)
-     - **Sidebar, Panels & Cards (30%)**: `#830000` (Authoritative Dark Red)
-     - **Primary Actions & Highlights (10%)**: `#FF0000` (Bright Red for CTA buttons, active state, and section markers)
-     - **Typography & Readability**: `#FFFFFF` (High-contrast pure white text)
+4. **Premium Legal-Tech UI (60–30–10 Rule)**:
+   - Sophisticated, executive legal research interface combining calm authority with understated luxury:
+     - **Main Background (60%)**: `#0B1220` (Midnight Navy canvas)
+     - **Sidebar, Panels & Cards (30%)**: `#172338` (Deep Slate Blue)
+     - **Primary Actions & Highlights (10%)**: `#C6A15B` (Champagne Gold for CTA buttons, send action, and section markers)
+     - **Primary Typography**: `#F4F1E8` (Soft Ivory for high-readability statutory text)
+     - **Secondary Typography**: `#AAB4C5` (Cool Grey for metadata and labels)
+     - **Dividers & Framing**: `#2B374A` (Subtle Slate borders)
    - Expandable source cards displaying actual retrieved statutory text, Act, and section citations.
 
 ---
