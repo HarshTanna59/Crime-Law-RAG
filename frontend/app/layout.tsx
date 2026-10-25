@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Indian Law RAG — Intelligent Legal Question Answering & Retrieval",
   description:
-    "Sophisticated AI-powered legal research and statutory analysis workspace for Indian Law (BNS 2023, BNSS 2023, BSA 2023 & IPC 1860).",
+    "Premium AI-powered legal research and statutory analysis workspace for Indian Law (BNS 2023, BNSS 2023, BSA 2023 & IPC 1860).",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-[#0B1220] text-[#F4F1E8] antialiased selection:bg-[#C6A15B] selection:text-[#0B1220]">
+      <body className="min-h-screen bg-[#171A26] text-[#F4EBDD] antialiased selection:bg-[#2454D6] selection:text-[#F4EBDD]">
         {children}
       </body>
     </html>

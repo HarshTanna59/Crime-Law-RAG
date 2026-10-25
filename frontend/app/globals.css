@@ -5,12 +5,10 @@
 @tailwind utilities;
 
 :root {
-  --bg-main: #0B1220;
-  --bg-panel: #172338;
-  --accent-gold: #C6A15B;
-  --text-primary: #F4F1E8;
-  --text-secondary: #AAB4C5;
-  --border-slate: #2B374A;
+  --bg-ink: #171A26;
+  --color-cobalt: #2454D6;
+  --color-coral: #F28C83;
+  --color-porcelain: #F4EBDD;
 }
 
 * {
@@ -21,35 +19,35 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #0B1220;
-  color: #F4F1E8;
+  background-color: #171A26;
+  color: #F4EBDD;
 }
 
 body {
-  background-color: #0B1220;
-  color: #F4F1E8;
+  background-color: #171A26;
+  color: #F4EBDD;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Premium legal tech scrollbar */
+/* Cinematic legal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B1220;
+  background: #171A26;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2B374A;
+  background: #2A2F45;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6A15B;
+  background: #2454D6;
 }
 
 /* Loading spinner */
@@ -65,23 +63,23 @@ body {
 
 /* Legal markdown formatting */
 .legal-markdown {
-  color: #F4F1E8;
+  color: #F4EBDD;
 }
 
 .legal-markdown p {
   margin-bottom: 0.75rem;
   line-height: 1.7;
-  color: #F4F1E8;
+  color: #F4EBDD;
 }
 
 .legal-markdown ul,
 .legal-markdown ol {
   margin-left: 1.25rem;
   margin-bottom: 0.75rem;
-  color: #F4F1E8;
+  color: #F4EBDD;
 }
 
 .legal-markdown li {
   margin-bottom: 0.35rem;
-  color: #F4F1E8;
+  color: #F4EBDD;
 }

@@ -248,29 +248,31 @@ def run_all_tests():
         print("  ✓ Multi-turn conversational follow-up successfully retained context.", flush=True)
 
         # -------------------------------------------------------------------
-        # 12. Premium Legal-Tech Palette verification (60-30-10 Rule)
+        # 12. Cinematic Legal-Tech Palette verification (Cobalt/Coral/Porcelain/Ink)
         # -------------------------------------------------------------------
-        print("\n[Test 12] Premium Legal-Tech palette verification across frontend files...", flush=True)
+        print("\n[Test 12] Cinematic Legal-Tech palette verification across frontend files...", flush=True)
         page_content = Path("frontend/app/page.tsx").read_text(encoding="utf-8")
         css_content = Path("frontend/app/globals.css").read_text(encoding="utf-8")
         layout_content = Path("frontend/app/layout.tsx").read_text(encoding="utf-8")
         tw_content = Path("frontend/tailwind.config.ts").read_text(encoding="utf-8")
 
-        # Verify new sophisticated legal-tech palette
-        assert "#0B1220" in page_content and "#0B1220" in css_content and "#0B1220" in tw_content, "Palette #0B1220 (Midnight navy 60%) missing"
-        assert "#172338" in page_content and "#172338" in css_content and "#172338" in tw_content, "Palette #172338 (Deep slate blue 30%) missing"
-        assert "#C6A15B" in page_content and "#C6A15B" in css_content and "#C6A15B" in tw_content, "Palette #C6A15B (Champagne gold 10%) missing"
-        assert "#F4F1E8" in page_content and "#F4F1E8" in css_content and "#F4F1E8" in tw_content, "Palette #F4F1E8 (Soft ivory text) missing"
-        assert "#AAB4C5" in page_content and "#AAB4C5" in css_content and "#AAB4C5" in tw_content, "Palette #AAB4C5 (Cool grey text) missing"
-        assert "#2B374A" in page_content and "#2B374A" in css_content and "#2B374A" in tw_content, "Palette #2B374A (Slate border) missing"
+        # Verify reference screenshot 4 foundational colours
+        assert "#2454D6" in page_content and "#2454D6" in css_content and "#2454D6" in tw_content, "Palette #2454D6 (Poolside Cobalt) missing"
+        assert "#F28C83" in page_content and "#F28C83" in css_content and "#F28C83" in tw_content, "Palette #F28C83 (Coral Blush) missing"
+        assert "#F4EBDD" in page_content and "#F4EBDD" in css_content and "#F4EBDD" in tw_content, "Palette #F4EBDD (Warm Porcelain) missing"
+        assert "#171A26" in page_content and "#171A26" in css_content and "#171A26" in tw_content, "Palette #171A26 (Deep Ink) missing"
 
-        # Verify old aggressive red / black / pastel colors are absent
+        # Verify background artwork asset exists
+        bg_asset = Path("frontend/public/legal-bg.jpg")
+        assert bg_asset.exists(), "Cinematic Lady Justice background asset legal-bg.jpg missing"
+
+        # Verify old aggressive red / pastel colors are absent
         for old_color in ["#830000", "#FF0000", "#FFFDE1", "#FBE580", "#93BD57", "#980404"]:
             assert old_color not in page_content, f"Old color {old_color} still found in page.tsx"
             assert old_color not in css_content, f"Old color {old_color} still found in globals.css"
             assert old_color not in tw_content, f"Old color {old_color} still found in tailwind.config.ts"
 
-        print("  ✓ Verified premium legal-tech palette: #0B1220, #172338, #C6A15B, #F4F1E8, #AAB4C5, #2B374A with strict 60-30-10 compliance.", flush=True)
+        print("  ✓ Verified cinematic legal-tech palette: #2454D6, #F28C83, #F4EBDD, #171A26 with Lady Justice background artwork.", flush=True)
 
         # -------------------------------------------------------------------
         # 13. Successful application startup after code consolidation

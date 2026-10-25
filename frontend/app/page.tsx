@@ -84,8 +84,8 @@ function TrashIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 function SendIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
-    <svg className={className} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
     </svg>
   );
 }
@@ -115,6 +115,63 @@ function DocumentIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+    </svg>
+  );
+}
+
+function BookIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+    </svg>
+  );
+}
+
+function ShieldIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+    </svg>
+  );
+}
+
+function HomeIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+    </svg>
+  );
+}
+
+function SettingsIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+  );
+}
+
+function ClockIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+  );
+}
+
+function SearchIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
     </svg>
   );
 }
@@ -151,6 +208,14 @@ function CloseIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   );
 }
 
+function SunMoonIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+    </svg>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  Relevance Badge Helpers (Mathematically Corrected 0-100%)         */
 /* ------------------------------------------------------------------ */
@@ -160,26 +225,26 @@ function getRelevanceBadge(score: number, pct?: number, tier?: string) {
 
   if (percentage >= 70) {
     return {
-      bg: "bg-[#C6A15B]/15",
-      text: "text-[#C6A15B]",
-      border: "border-[#C6A15B]/50",
+      bg: "bg-[#2454D6]/20",
+      text: "text-[#2454D6]",
+      border: "border-[#2454D6]/50",
       label,
       percentage,
     };
   }
   if (percentage >= 55) {
     return {
-      bg: "bg-[#172338]",
-      text: "text-[#F4F1E8]",
-      border: "border-[#2B374A]",
+      bg: "bg-[#F28C83]/15",
+      text: "text-[#F28C83]",
+      border: "border-[#F28C83]/40",
       label,
       percentage,
     };
   }
   return {
-    bg: "bg-[#0B1220]",
-    text: "text-[#AAB4C5]",
-    border: "border-[#2B374A]",
+    bg: "bg-[#171A26]",
+    text: "text-[#F4EBDD]/70",
+    border: "border-[#2A2F45]",
     label,
     percentage,
   };
@@ -195,13 +260,13 @@ function SourceCard({ source, index }: { source: Source; index: number }) {
   const fullText = source.original_text || source.text_preview;
 
   return (
-    <div className="rounded-xl border border-[#2B374A] bg-[#0B1220] p-4 hover:border-[#C6A15B]/50 transition-colors shadow-xs">
+    <div className="rounded-xl border border-[#2A2F45] bg-[#171A26]/90 backdrop-blur-md p-4 hover:border-[#2454D6]/50 transition-colors shadow-xs">
       <div className="flex items-start justify-between gap-3 mb-2.5">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="flex-shrink-0 w-5 h-5 rounded-md bg-[#172338] text-[#C6A15B] text-xs font-semibold flex items-center justify-center font-serif border border-[#2B374A]">
+          <span className="flex-shrink-0 w-5 h-5 rounded-md bg-[#2454D6]/20 text-[#2454D6] text-xs font-semibold flex items-center justify-center font-serif border border-[#2454D6]/40">
             {index + 1}
           </span>
-          <h4 className="text-xs sm:text-sm font-semibold text-[#F4F1E8] truncate font-serif">
+          <h4 className="text-xs sm:text-sm font-semibold text-[#F4EBDD] truncate font-serif">
             {source.source_label}
           </h4>
         </div>
@@ -214,42 +279,42 @@ function SourceCard({ source, index }: { source: Source; index: number }) {
 
       <div className="flex flex-wrap gap-1.5 mb-2.5">
         {source.act && (
-          <span className="inline-flex items-center gap-1 text-[11px] bg-[#172338] text-[#AAB4C5] px-2 py-0.5 rounded-md border border-[#2B374A]">
+          <span className="inline-flex items-center gap-1 text-[11px] bg-[#1F2333] text-[#F4EBDD]/80 px-2 py-0.5 rounded-md border border-[#2A2F45]">
             <DocumentIcon /> {source.act}
           </span>
         )}
         {source.chapter && (
-          <span className="text-[11px] bg-[#172338] text-[#AAB4C5] px-2 py-0.5 rounded-md border border-[#2B374A]">
+          <span className="text-[11px] bg-[#1F2333] text-[#F4EBDD]/80 px-2 py-0.5 rounded-md border border-[#2A2F45]">
             {source.chapter}
           </span>
         )}
         {source.section_number && (
-          <span className="text-[11px] bg-[#0B1220] text-[#C6A15B] font-semibold px-2 py-0.5 rounded-md border border-[#C6A15B]/40">
+          <span className="text-[11px] bg-[#2454D6]/20 text-[#2454D6] font-semibold px-2 py-0.5 rounded-md border border-[#2454D6]/40">
             § Section {source.section_number}
           </span>
         )}
         {source.page_number !== undefined && source.page_number !== null && (
-          <span className="text-[11px] bg-[#172338] text-[#AAB4C5] px-2 py-0.5 rounded-md border border-[#2B374A]">
+          <span className="text-[11px] bg-[#1F2333] text-[#F4EBDD]/80 px-2 py-0.5 rounded-md border border-[#2A2F45]">
             Page {source.page_number}
           </span>
         )}
       </div>
 
       {source.section_title && (
-        <p className="text-xs font-medium text-[#F4F1E8] mb-1.5 border-l-2 border-[#C6A15B] pl-2.5 py-0.5">
+        <p className="text-xs font-medium text-[#F4EBDD] mb-1.5 border-l-2 border-[#2454D6] pl-2.5 py-0.5">
           {source.section_title}
         </p>
       )}
 
       {fullText && (
         <div className="mt-1">
-          <p className={`text-xs text-[#AAB4C5] leading-relaxed ${expanded ? "whitespace-pre-line text-[#F4F1E8]" : "line-clamp-2"}`}>
+          <p className={`text-xs text-[#F4EBDD]/75 leading-relaxed ${expanded ? "whitespace-pre-line text-[#F4EBDD]" : "line-clamp-2"}`}>
             {expanded ? fullText : source.text_preview}
           </p>
           {fullText.length > 140 && (
             <button
               onClick={() => setExpanded(!expanded)}
-              className="text-[11px] text-[#C6A15B] hover:text-[#e4c07c] mt-1.5 font-medium transition-colors flex items-center gap-1"
+              className="text-[11px] text-[#2454D6] hover:text-[#F28C83] mt-1.5 font-medium transition-colors flex items-center gap-1"
             >
               <span>{expanded ? "Show less" : "Read full statutory passage"}</span>
               {expanded ? <ChevronUpIcon className="w-3 h-3" /> : <ChevronDownIcon className="w-3 h-3" />}
@@ -264,14 +329,30 @@ function SourceCard({ source, index }: { source: Source; index: number }) {
 /* ------------------------------------------------------------------ */
 /*  Main Chatbot Component                                             */
 /* ------------------------------------------------------------------ */
-const STORAGE_SESSIONS_KEY = "indian_law_rag_chat_sessions_v5";
-const STORAGE_ACTIVE_ID_KEY = "indian_law_rag_active_id_v5";
+const STORAGE_SESSIONS_KEY = "indian_law_rag_chat_sessions_v6";
+const STORAGE_ACTIVE_ID_KEY = "indian_law_rag_active_id_v6";
 
 const STARTER_PROMPTS = [
-  "What is the punishment for murder under BNS 2023?",
-  "Compare Section 101 and Section 105 of BNS",
-  "Compare murder under IPC Section 302 and BNS Section 103",
-  "When can police arrest without warrant under BNSS 2023?",
+  {
+    text: "What is the punishment for murder under BNS 2023?",
+    iconType: "doc",
+    theme: "blue",
+  },
+  {
+    text: "Compare Section 101 and Section 105 of BNS",
+    iconType: "scales",
+    theme: "coral",
+  },
+  {
+    text: "Compare murder under IPC Section 302 and BNS Section 103",
+    iconType: "book",
+    theme: "blue",
+  },
+  {
+    text: "When can police arrest without warrant under BNSS 2023?",
+    iconType: "shield",
+    theme: "coral",
+  },
 ];
 
 function createNewSession(): ChatSession {
@@ -601,23 +682,23 @@ export default function Home() {
   }
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#0B1220] text-[#F4F1E8]">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#171A26] text-[#F4EBDD]">
       {/* ------------------------------------------------------------- */}
-      {/*  Sidebar: 30% Deep Slate Blue (#172338) Legal Navigation       */}
+      {/*  Sidebar: Deep Ink (#171A26) with Cobalt (#2454D6) Accents     */}
       {/* ------------------------------------------------------------- */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-72 bg-[#172338] border-r border-[#2B374A] flex flex-col transition-transform duration-200 md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-72 bg-[#171A26] border-r border-[#2A2F45] flex flex-col transition-transform duration-200 md:static md:translate-x-0 ${
           sidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
         }`}
       >
-        {/* Sidebar Header */}
-        <div className="p-4 border-b border-[#2B374A] flex items-center justify-between bg-[#172338]">
+        {/* Sidebar Header with Scale Emblem */}
+        <div className="p-4 border-b border-[#2A2F45] flex items-center justify-between bg-[#171A26]">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-[#0B1220] text-[#C6A15B] border border-[#2B374A] shadow-xs">
+            <div className="p-2 rounded-xl bg-[#2454D6]/15 text-[#2454D6] border border-[#2454D6]/30 shadow-xs">
               <ScaleEmblem className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-serif font-semibold text-[#F4F1E8] tracking-tight">
+              <h2 className="text-sm font-serif font-semibold text-[#F4EBDD] tracking-tight">
                 Indian Law Assistant
               </h2>
               <span className="text-[10px] text-[#AAB4C5] block font-sans tracking-wider uppercase font-medium">
@@ -627,32 +708,77 @@ export default function Home() {
           </div>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden text-[#AAB4C5] hover:text-[#F4F1E8] p-1 transition-colors"
+            className="md:hidden text-[#AAB4C5] hover:text-[#F4EBDD] p-1 transition-colors"
             aria-label="Close sidebar"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 
-        {/* New Chat Button (Champagne Gold Action) */}
+        {/* Primary Action Button: + New Legal Inquiry (Poolside Cobalt) */}
         <div className="p-3">
           <button
             onClick={handleNewChat}
-            className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#C6A15B] hover:bg-[#b8924b] text-[#0B1220] px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition-all shadow-sm"
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#2454D6] hover:bg-[#1f47b8] text-white px-3.5 py-2.5 text-xs sm:text-sm font-medium transition-all shadow-md shadow-[#2454D6]/20"
           >
-            <PlusIcon className="w-4 h-4 text-[#0B1220]" />
+            <PlusIcon className="w-4 h-4 text-white" />
             <span>New Legal Inquiry</span>
           </button>
         </div>
 
-        {/* Conversation List */}
-        <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#AAB4C5] px-2 mb-2 font-sans">
-            Research History ({sessions.length})
+        {/* Navigation Section */}
+        <div className="px-3 py-1 space-y-0.5">
+          <button
+            onClick={() => {
+              if (activeSession && activeSession.messages.length > 0) {
+                // Focus active session
+              }
+            }}
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium bg-[#2454D6]/15 text-[#F4EBDD] border border-[#2454D6]/30"
+          >
+            <HomeIcon className="w-4 h-4 text-[#2454D6]" />
+            <span>Home</span>
+          </button>
+
+          <button
+            onClick={() => handleSendMessage("Show me a summary of BNS 2023, BNSS 2023, and BSA 2023 statutory chapters.")}
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-[#AAB4C5] hover:text-[#F4EBDD] hover:bg-[#1F2333]/60 transition-colors"
+          >
+            <BookIcon className="w-4 h-4 text-[#AAB4C5]" />
+            <span>Legal Library</span>
+          </button>
+
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-[#AAB4C5] hover:text-[#F4EBDD] hover:bg-[#1F2333]/60 transition-colors"
+          >
+            <DocumentIcon className="w-4 h-4 text-[#AAB4C5]" />
+            <span>Upload Document</span>
+          </button>
+
+          <button
+            onClick={() => alert("Indian Law RAG v2.0 · Running Gemini API + FAISS Cosine Retrieval · Statute grounded.")}
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-[#AAB4C5] hover:text-[#F4EBDD] hover:bg-[#1F2333]/60 transition-colors"
+          >
+            <SettingsIcon className="w-4 h-4 text-[#AAB4C5]" />
+            <span>Settings</span>
+          </button>
+        </div>
+
+        {/* Research History Section */}
+        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#AAB4C5] px-2 mb-2">
+            <span className="flex items-center gap-1.5">
+              <ClockIcon className="w-3.5 h-3.5 text-[#2454D6]" />
+              RESEARCH HISTORY
+            </span>
+            <SearchIcon className="w-3.5 h-3.5 text-[#AAB4C5]" />
           </div>
 
           {sessions.map((session) => {
             const isActive = session.id === activeSession?.id;
+            const timeDisplay = new Date(session.updatedAt || session.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
             return (
               <div
                 key={session.id}
@@ -660,14 +786,17 @@ export default function Home() {
                   setActiveSessionId(session.id);
                   setSidebarOpen(false);
                 }}
-                className={`group flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer text-xs sm:text-sm transition-all border ${
+                className={`group flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer text-xs sm:text-sm transition-all border ${
                   isActive
-                    ? "bg-[#0B1220] text-[#F4F1E8] border-[#2B374A] border-l-2 border-l-[#C6A15B] font-medium shadow-xs"
-                    : "text-[#AAB4C5] hover:bg-[#0B1220]/60 hover:text-[#F4F1E8] border-transparent"
+                    ? "bg-[#1F2333] text-[#F4EBDD] border-[#2454D6]/40 shadow-xs"
+                    : "text-[#AAB4C5] hover:bg-[#1F2333]/60 hover:text-[#F4EBDD] border-transparent"
                 }`}
               >
                 <div className="min-w-0 flex-1 pr-2">
-                  <p className="truncate leading-snug">{session.title}</p>
+                  <div className="flex items-center justify-between">
+                    <p className="truncate font-medium leading-snug">{session.title}</p>
+                    <span className="text-[10px] text-[#AAB4C5]/60 flex-shrink-0 ml-1">{timeDisplay}</span>
+                  </div>
                   <span className="text-[10px] text-[#AAB4C5]/70 block font-normal mt-0.5">
                     {session.messages.length} message{session.messages.length === 1 ? "" : "s"}
                   </span>
@@ -675,7 +804,7 @@ export default function Home() {
                 <button
                   title="Delete chat"
                   onClick={(e) => handleDeleteSession(e, session.id)}
-                  className="opacity-0 group-hover:opacity-100 hover:text-[#C6A15B] p-1 transition-opacity text-[#AAB4C5]"
+                  className="opacity-0 group-hover:opacity-100 hover:text-[#F28C83] p-1 transition-opacity text-[#AAB4C5]"
                 >
                   <TrashIcon className="w-3.5 h-3.5" />
                 </button>
@@ -684,9 +813,9 @@ export default function Home() {
           })}
         </div>
 
-        {/* Statutory Legal Disclaimer */}
-        <div className="p-3.5 border-t border-[#2B374A] bg-[#172338]">
-          <p className="text-[10px] text-[#AAB4C5] leading-normal text-center">
+        {/* Legal Disclaimer */}
+        <div className="p-3 border-t border-[#2A2F45] bg-[#171A26]">
+          <p className="text-[10px] text-[#AAB4C5]/80 leading-normal text-center">
             Statutory AI Grounding. Does not constitute formal legal counsel. Verify with official gazettes.
           </p>
         </div>
@@ -696,27 +825,39 @@ export default function Home() {
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 z-30 bg-[#0B1220]/80 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-30 bg-[#171A26]/80 backdrop-blur-xs md:hidden"
         />
       )}
 
       {/* ------------------------------------------------------------- */}
-      {/*  Main Chat Area: 60% Midnight Navy (#0B1220) Canvas           */}
+      {/*  Main Workspace with Cinematic Background                     */}
       {/* ------------------------------------------------------------- */}
-      <main className="flex-1 flex flex-col h-full min-w-0 bg-[#0B1220] relative">
-        {/* Top Header: 30% Deep Slate Blue (#172338) with subtle border */}
-        <header className="h-14 border-b border-[#2B374A] bg-[#172338] px-4 flex items-center justify-between flex-shrink-0 z-20 shadow-xs">
+      <main className="flex-1 flex flex-col h-full min-w-0 relative overflow-hidden bg-[#171A26]">
+        {/* Cinematic Lady Justice & Classical Architecture Background Artwork */}
+        <div
+          className="absolute inset-0 z-0 bg-cover bg-center pointer-events-none opacity-60 mix-blend-screen"
+          style={{
+            backgroundImage: "url('/legal-bg.jpg')",
+          }}
+        />
+
+        {/* Dark Vignette & Layered Gradient Overlays for Maximum Readability */}
+        <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-r from-[#171A26] via-[#171A26]/80 to-[#171A26]/60" />
+        <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-[#171A26] via-transparent to-[#171A26]/70" />
+
+        {/* Top Header: Understated translucent Deep Ink surface */}
+        <header className="h-14 border-b border-[#2A2F45] bg-[#171A26]/75 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between flex-shrink-0 z-20 shadow-xs">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="md:hidden p-1.5 rounded-lg hover:bg-[#0B1220] text-[#AAB4C5] hover:text-[#F4F1E8]"
+              className="md:hidden p-1.5 rounded-lg hover:bg-[#1F2333] text-[#AAB4C5] hover:text-[#F4EBDD]"
               aria-label="Open sidebar"
             >
               <MenuIcon className="w-5 h-5" />
             </button>
             <div className="truncate">
-              <h1 className="text-sm sm:text-base font-serif font-semibold text-[#F4F1E8] truncate">
-                {activeSession?.title || "Indian Law Assistant"}
+              <h1 className="text-sm sm:text-base font-serif font-medium text-[#F4EBDD] truncate">
+                {activeSession?.title || "New Legal Inquiry"}
               </h1>
               <p className="text-[11px] text-[#AAB4C5] hidden sm:block">
                 Statutory RAG Analysis · BNS 2023 · BNSS 2023 · BSA 2023 · IPC 1860
@@ -724,42 +865,70 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleNewChat}
-              className="flex items-center gap-1.5 text-xs bg-[#0B1220] hover:border-[#C6A15B] border border-[#2B374A] text-[#F4F1E8] hover:text-[#C6A15B] font-medium px-3 py-1.5 rounded-lg transition-colors"
-            >
-              <PlusIcon className="w-3.5 h-3.5 text-[#C6A15B]" />
-              <span className="hidden sm:inline">New Chat</span>
-            </button>
+          <div className="flex items-center gap-3">
+            {/* Theme / Mode Icon */}
+            <div className="p-1.5 rounded-full border border-[#2A2F45] bg-[#171A26] text-[#AAB4C5] hover:text-[#F4EBDD] transition-colors cursor-pointer">
+              <SunMoonIcon className="w-4 h-4" />
+            </div>
+
+            {/* User Profile Pill */}
+            <div className="flex items-center gap-2 pl-2 border-l border-[#2A2F45]">
+              <div className="w-7 h-7 rounded-full bg-[#2454D6] text-white flex items-center justify-center font-semibold text-xs shadow-xs">
+                H
+              </div>
+              <span className="text-xs font-medium text-[#F4EBDD] hidden sm:inline">Harsh Tanna</span>
+              <ChevronDownIcon className="w-3.5 h-3.5 text-[#AAB4C5] hidden sm:inline" />
+            </div>
           </div>
         </header>
 
-        {/* Message Thread */}
-        <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 space-y-6 bg-[#0B1220]">
-          {/* Empty State / Welcome Hero */}
+        {/* Message Thread & Hero Stage */}
+        <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 space-y-6 relative z-10">
+          {/* Welcome Screen (When no messages yet) */}
           {activeSession && activeSession.messages.length === 0 && (
-            <div className="max-w-2xl mx-auto text-center py-10 sm:py-16">
-              <div className="inline-flex p-3 rounded-2xl bg-[#172338] text-[#C6A15B] border border-[#2B374A] mb-4 shadow-sm">
+            <div className="max-w-3xl mx-auto text-center py-8 sm:py-14">
+              {/* Scales of Justice Icon in Poolside Cobalt */}
+              <div className="inline-flex p-3 rounded-2xl bg-[#2454D6]/15 text-[#2454D6] border border-[#2454D6]/30 mb-4 shadow-sm shadow-[#2454D6]/10">
                 <ScaleEmblem className="w-8 h-8" />
               </div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-[#F4F1E8] mb-2.5 tracking-tight">
-                Indian Law RAG Assistant
+
+              {/* Main Heading: Warm Porcelain + Poolside Cobalt */}
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#F4EBDD] mb-3 tracking-tight">
+                Indian Law <span className="text-[#2454D6]">RAG Assistant</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#AAB4C5] max-w-lg mx-auto mb-8 leading-relaxed">
+
+              {/* Supporting Text */}
+              <p className="text-xs sm:text-sm text-[#F4EBDD]/80 max-w-xl mx-auto mb-8 leading-relaxed">
                 Consult statutory provisions across Bharatiya Nyaya Sanhita (BNS 2023), BNSS 2023, BSA 2023, and IPC 1860. Upload legal notices, FIRs, complaints, or contracts for grounded legal analysis.
               </p>
 
-              {/* Starter Question Cards: Deep Slate Blue (#172338) with subtle slate borders */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto text-left">
-                {STARTER_PROMPTS.map((prompt, idx) => (
+              {/* 4 Suggested Question Cards: 2-column balanced grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto text-left">
+                {STARTER_PROMPTS.map((promptItem, idx) => (
                   <button
                     key={idx}
-                    onClick={() => handleSendMessage(prompt)}
-                    className="p-4 rounded-xl border border-[#2B374A] bg-[#172338] hover:border-[#C6A15B]/70 hover:bg-[#1a2942] text-xs text-[#F4F1E8] transition-all flex items-start gap-2.5 text-left group shadow-xs"
+                    onClick={() => handleSendMessage(promptItem.text)}
+                    className="p-4 rounded-xl border border-[#2A2F45] bg-[#171A26]/80 hover:border-[#2454D6]/60 hover:bg-[#1F2333]/90 transition-all duration-150 flex items-center justify-between gap-3 text-left group shadow-sm backdrop-blur-sm"
                   >
-                    <span className="text-[#C6A15B] font-serif font-bold text-sm">§</span>
-                    <span className="font-medium leading-snug group-hover:text-[#F4F1E8]">{prompt}</span>
+                    <div className="flex items-center gap-3 min-w-0">
+                      {/* Icon circle badge */}
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                          promptItem.theme === "blue"
+                            ? "bg-[#2454D6]/20 text-[#2454D6] border border-[#2454D6]/40"
+                            : "bg-[#F28C83]/20 text-[#F28C83] border border-[#F28C83]/40"
+                        }`}
+                      >
+                        {promptItem.iconType === "doc" && <DocumentIcon className="w-4 h-4" />}
+                        {promptItem.iconType === "scales" && <ScaleEmblem className="w-4 h-4" />}
+                        {promptItem.iconType === "book" && <BookIcon className="w-4 h-4" />}
+                        {promptItem.iconType === "shield" && <ShieldIcon className="w-4 h-4" />}
+                      </div>
+                      <span className="text-xs sm:text-[13px] font-medium text-[#F4EBDD] leading-snug group-hover:text-white">
+                        {promptItem.text}
+                      </span>
+                    </div>
+                    <ArrowRightIcon className="w-4 h-4 text-[#AAB4C5] group-hover:text-[#2454D6] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
                   </button>
                 ))}
               </div>
@@ -780,13 +949,13 @@ export default function Home() {
               >
                 {/* User Message Bubble */}
                 {isUser ? (
-                  <div className="max-w-[85%] sm:max-w-[80%] rounded-2xl rounded-tr-sm bg-[#172338] border border-[#2B374A] px-4 py-3 text-sm sm:text-[15px] text-[#F4F1E8] leading-relaxed shadow-sm">
-                    {/* Attached Document Indicator in User Bubble */}
+                  <div className="max-w-[85%] sm:max-w-[80%] rounded-2xl rounded-tr-sm bg-[#1F2333]/95 backdrop-blur-md border border-[#2454D6]/40 px-4 py-3 text-sm sm:text-[15px] text-[#F4EBDD] leading-relaxed shadow-md">
+                    {/* Attached Document Indicator */}
                     {attachedDoc && (
-                      <div className="mb-2 p-2.5 rounded-lg bg-[#0B1220] border border-[#2B374A] flex items-center gap-2.5 text-xs text-[#F4F1E8]">
-                        <span className="text-[#C6A15B] font-bold"><DocumentIcon /></span>
+                      <div className="mb-2 p-2.5 rounded-xl bg-[#171A26] border border-[#2A2F45] flex items-center gap-2.5 text-xs text-[#F4EBDD]">
+                        <span className="text-[#2454D6] font-bold"><DocumentIcon /></span>
                         <div className="min-w-0 flex-1">
-                          <p className="font-medium truncate text-[#F4F1E8]">{attachedDoc.filename}</p>
+                          <p className="font-medium truncate text-[#F4EBDD]">{attachedDoc.filename}</p>
                           <span className="text-[10px] text-[#AAB4C5]">
                             {attachedDoc.file_type} · {(attachedDoc.file_size / 1024).toFixed(1)} KB · {attachedDoc.page_count} page{attachedDoc.page_count === 1 ? "" : "s"}
                           </span>
@@ -796,13 +965,13 @@ export default function Home() {
                     <p className="whitespace-pre-wrap">{message.content}</p>
                   </div>
                 ) : (
-                  /* Assistant Legal Response Card: 30% Deep Slate Blue (#172338) */
-                  <div className="w-full rounded-2xl border border-[#2B374A] bg-[#172338] p-5 sm:p-6 shadow-sm text-[#F4F1E8]">
-                    {/* Assistant Header */}
-                    <div className="flex items-center justify-between border-b border-[#2B374A] pb-3 mb-4">
+                  /* Assistant Legal Analysis Card */
+                  <div className="w-full rounded-2xl border border-[#2A2F45] bg-[#171A26]/90 backdrop-blur-md p-5 sm:p-6 shadow-xl text-[#F4EBDD]">
+                    {/* Header */}
+                    <div className="flex items-center justify-between border-b border-[#2A2F45] pb-3 mb-4">
                       <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-[#C6A15B]" />
-                        <span className="text-xs font-serif font-semibold uppercase tracking-wider text-[#C6A15B]">
+                        <span className="w-2 h-2 rounded-full bg-[#2454D6]" />
+                        <span className="text-xs font-serif font-semibold uppercase tracking-wider text-[#2454D6]">
                           Statutory Legal Analysis
                         </span>
                       </div>
@@ -816,10 +985,10 @@ export default function Home() {
 
                     {/* Sources & Citations Section */}
                     {sources.length > 0 && (
-                      <div className="mt-6 pt-4 border-t border-[#2B374A]">
+                      <div className="mt-6 pt-4 border-t border-[#2A2F45]">
                         <button
                           onClick={() => toggleSources(message.id)}
-                          className="flex items-center justify-between w-full text-xs font-serif font-semibold text-[#C6A15B] hover:text-[#e4c07c] transition-colors py-1"
+                          className="flex items-center justify-between w-full text-xs font-serif font-semibold text-[#2454D6] hover:text-[#F28C83] transition-colors py-1"
                         >
                           <span className="flex items-center gap-1.5 uppercase tracking-wider">
                             <DocumentIcon /> Retrieved Legal Provisions & Citations ({sources.length})
@@ -846,17 +1015,17 @@ export default function Home() {
 
           {/* Loading Indicator */}
           {loading && (
-            <div className="max-w-3xl mx-auto w-full rounded-2xl border border-[#2B374A] bg-[#172338] p-5 sm:p-6 shadow-sm">
+            <div className="max-w-3xl mx-auto w-full rounded-2xl border border-[#2A2F45] bg-[#171A26]/90 backdrop-blur-md p-5 sm:p-6 shadow-md">
               <div className="flex items-center gap-3 mb-3">
-                <SpinnerIcon className="w-4 h-4 text-[#C6A15B]" />
-                <span className="text-xs font-medium text-[#F4F1E8]">
+                <SpinnerIcon className="w-4 h-4 text-[#2454D6]" />
+                <span className="text-xs font-medium text-[#F4EBDD]">
                   Consulting statutory corpus and analyzing legal provisions…
                 </span>
               </div>
               <div className="space-y-2.5 animate-pulse">
-                <div className="h-3 bg-[#0B1220] border border-[#2B374A] rounded-md w-4/5" />
-                <div className="h-3 bg-[#0B1220] border border-[#2B374A] rounded-md w-full" />
-                <div className="h-3 bg-[#0B1220] border border-[#2B374A] rounded-md w-2/3" />
+                <div className="h-3 bg-[#1F2333] border border-[#2A2F45] rounded-md w-4/5" />
+                <div className="h-3 bg-[#1F2333] border border-[#2A2F45] rounded-md w-full" />
+                <div className="h-3 bg-[#1F2333] border border-[#2A2F45] rounded-md w-2/3" />
               </div>
             </div>
           )}
@@ -865,9 +1034,9 @@ export default function Home() {
         </div>
 
         {/* ------------------------------------------------------------- */}
-        {/*  Composer with Functional Document & Image Uploads           */}
+        {/*  Composer with Refined Glass Layout & Cobalt Send Button     */}
         {/* ------------------------------------------------------------- */}
-        <div className="border-t border-[#2B374A] bg-[#0B1220] px-4 py-4 sm:px-8 flex-shrink-0">
+        <div className="border-t border-[#2A2F45] bg-[#171A26]/90 backdrop-blur-md px-4 py-3 sm:px-8 flex-shrink-0 z-20">
           <div className="max-w-3xl mx-auto">
             {/* Hidden File Input */}
             <input
@@ -880,9 +1049,9 @@ export default function Home() {
 
             {/* Upload Error Banner */}
             {uploadError && (
-              <div className="mb-3 p-3 rounded-xl bg-[#172338] border border-[#C6A15B]/50 text-xs text-[#F4F1E8] flex items-center justify-between">
+              <div className="mb-2 p-3 rounded-xl bg-[#1F2333] border border-[#F28C83]/50 text-xs text-[#F4EBDD] flex items-center justify-between">
                 <span>{uploadError}</span>
-                <button onClick={() => setUploadError(null)} className="p-1 hover:text-[#C6A15B] text-[#AAB4C5]">
+                <button onClick={() => setUploadError(null)} className="p-1 hover:text-[#F28C83] text-[#AAB4C5]">
                   <CloseIcon className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -890,30 +1059,30 @@ export default function Home() {
 
             {/* Selected Attachment Preview Card */}
             {attachedFile && (
-              <div className="mb-3 p-2.5 rounded-xl bg-[#172338] border border-[#2B374A] flex items-center justify-between gap-3 shadow-xs">
+              <div className="mb-2 p-2.5 rounded-xl bg-[#1F2333] border border-[#2454D6]/30 flex items-center justify-between gap-3 shadow-xs">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {previewUrl ? (
                     <img
                       src={previewUrl}
                       alt="Attachment Preview"
-                      className="w-10 h-10 object-cover rounded-lg border border-[#2B374A]"
+                      className="w-10 h-10 object-cover rounded-lg border border-[#2A2F45]"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-lg bg-[#0B1220] flex items-center justify-center text-[#C6A15B] font-bold text-xs border border-[#2B374A]">
+                    <div className="w-10 h-10 rounded-lg bg-[#171A26] flex items-center justify-center text-[#2454D6] font-bold text-xs border border-[#2A2F45]">
                       {attachedFile.name.split(".").pop()?.toUpperCase()}
                     </div>
                   )}
 
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#F4F1E8] truncate">{attachedFile.name}</p>
+                    <p className="text-xs font-semibold text-[#F4EBDD] truncate">{attachedFile.name}</p>
                     <span className="text-[10px] text-[#AAB4C5] block">
                       {(attachedFile.size / 1024).toFixed(1)} KB ·{" "}
                       {uploading ? (
-                        <span className="text-[#C6A15B] font-medium inline-flex items-center gap-1">
+                        <span className="text-[#2454D6] font-medium inline-flex items-center gap-1">
                           <SpinnerIcon className="w-3 h-3" /> Extracting text & OCR…
                         </span>
                       ) : extractedData ? (
-                        <span className="text-[#C6A15B] font-medium">
+                        <span className="text-[#2454D6] font-medium">
                           ✓ Ready for legal analysis ({extractedData.page_count} pg)
                         </span>
                       ) : (
@@ -926,7 +1095,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={clearAttachment}
-                  className="p-1 text-[#AAB4C5] hover:text-[#F4F1E8] rounded transition-colors"
+                  className="p-1 text-[#AAB4C5] hover:text-[#F4EBDD] rounded transition-colors"
                   title="Remove attachment"
                 >
                   <CloseIcon className="w-4 h-4" />
@@ -934,15 +1103,15 @@ export default function Home() {
               </div>
             )}
 
-            {/* Composer Form: 30% Deep Slate Blue (#172338) with Gold Focus */}
-            <form onSubmit={handleSubmit} className="relative flex items-end gap-2 bg-[#172338] border border-[#2B374A] rounded-2xl p-2.5 shadow-sm focus-within:border-[#C6A15B]/80 transition-colors">
+            {/* Composer Form: Deep Ink (#171A26) with Cobalt (#2454D6) Accent */}
+            <form onSubmit={handleSubmit} className="relative flex items-end gap-2 bg-[#171A26] border border-[#2454D6]/40 rounded-2xl p-2 shadow-lg focus-within:border-[#2454D6] focus-within:ring-1 focus-within:ring-[#2454D6]/30 transition-all">
               {/* Attachment Button */}
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={loading || uploading}
                 title="Attach Document or Image (PDF, DOCX, TXT, JPG, PNG)"
-                className="p-2.5 text-[#AAB4C5] hover:text-[#C6A15B] hover:bg-[#0B1220]/50 rounded-xl transition-colors flex-shrink-0 disabled:opacity-40"
+                className="p-2.5 text-[#2454D6] hover:text-white hover:bg-[#2454D6]/20 rounded-xl transition-colors flex-shrink-0 disabled:opacity-40"
               >
                 <PaperclipIcon className="w-5 h-5" />
               </button>
@@ -959,22 +1128,22 @@ export default function Home() {
                 }
                 rows={1}
                 disabled={loading}
-                className="flex-1 max-h-32 resize-none bg-transparent py-2 px-1 text-sm text-[#F4F1E8] placeholder-[#AAB4C5]/60 focus:outline-none disabled:opacity-50"
+                className="flex-1 max-h-32 resize-none bg-transparent py-2 px-1 text-sm text-[#F4EBDD] placeholder-[#AAB4C5]/60 focus:outline-none disabled:opacity-50"
               />
 
-              {/* Send Button: Champagne Gold (#C6A15B) Primary Action */}
+              {/* Send Button: Poolside Cobalt (#2454D6) */}
               <button
                 type="submit"
                 disabled={loading || uploading || (!inputQuery.trim() && !extractedData)}
-                className="flex items-center justify-center rounded-xl bg-[#C6A15B] hover:bg-[#b8924b] disabled:bg-[#2B374A] disabled:text-[#AAB4C5]/40 text-[#0B1220] font-semibold p-2.5 transition-colors flex-shrink-0 shadow-sm"
+                className="flex items-center justify-center rounded-xl bg-[#2454D6] hover:bg-[#1f47b8] disabled:bg-[#2A2F45] disabled:text-[#AAB4C5]/40 text-white font-semibold p-2.5 transition-all flex-shrink-0 shadow-md shadow-[#2454D6]/20"
                 aria-label="Send inquiry"
               >
-                {loading ? <SpinnerIcon className="w-4 h-4 text-[#0B1220]" /> : <SendIcon className="w-4 h-4 text-[#0B1220]" />}
+                {loading ? <SpinnerIcon className="w-4 h-4 text-white" /> : <SendIcon className="w-4 h-4 text-white" />}
               </button>
             </form>
 
-            <p className="text-center text-[11px] text-[#AAB4C5]/75 mt-2.5">
-              Supports FIRs, complaints, legal notices & contracts · Attach PDF, Word, TXT, or photos for statutory retrieval.
+            <p className="text-center text-[11px] text-[#AAB4C5] mt-2 flex items-center justify-center gap-1.5">
+              <span className="text-[#2454D6]">✦</span> Supports FIRs, complaints, legal notices & contracts · Attach PDF, Word, TXT, or photos for statutory retrieval.
             </p>
           </div>
         </div>

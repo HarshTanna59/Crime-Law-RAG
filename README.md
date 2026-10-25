@@ -22,14 +22,13 @@ Features document and image upload analysis (PDF, DOCX, TXT, JPG, PNG with multi
    - FAISS `IndexFlatIP` over L2-normalized vectors calculates true Cosine Similarity ($[-1.0, 1.0]$).
    - Displayed percentages are strictly bounded ($0\% - 100\%$) alongside transparent qualitative tiers (*High Relevance*, *Medium Relevance*, *Contextual Reference*), eliminating confusing >100% scores.
 
-4. **Premium Legal-Tech UI (60–30–10 Rule)**:
-   - Sophisticated, executive legal research interface combining calm authority with understated luxury:
-     - **Main Background (60%)**: `#0B1220` (Midnight Navy canvas)
-     - **Sidebar, Panels & Cards (30%)**: `#172338` (Deep Slate Blue)
-     - **Primary Actions & Highlights (10%)**: `#C6A15B` (Champagne Gold for CTA buttons, send action, and section markers)
-     - **Primary Typography**: `#F4F1E8` (Soft Ivory for high-readability statutory text)
-     - **Secondary Typography**: `#AAB4C5` (Cool Grey for metadata and labels)
-     - **Dividers & Framing**: `#2B374A` (Subtle Slate borders)
+4. **Cinematic Legal-Tech UI**:
+   - Sophisticated dark legal workspace with cinematic Lady Justice background artwork, neoclassical courthouse columns, and elegant atmospheric lighting:
+     - **Deep Ink (`#171A26`)**: Primary background and dark surfaces.
+     - **Poolside Cobalt (`#2454D6`)**: Primary action buttons ("New Legal Inquiry", Send button), active navigation, and section markers.
+     - **Coral Blush (`#F28C83`)**: Subtle ambient highlights, decorative accents, and secondary icons.
+     - **Warm Porcelain (`#F4EBDD`)**: Major headings, serif typography, and readable statutory text.
+   - Cinematic Lady Justice background artwork blended behind readable dark translucent glass panels.
    - Expandable source cards displaying actual retrieved statutory text, Act, and section citations.
 
 ---
